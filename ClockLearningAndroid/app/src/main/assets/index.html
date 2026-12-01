@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fce4ec">
+<title>آموزش ساعت - پیش دبستانی</title>
+
+<style>
+/* =========================
+   تنظیمات پایه
+========================= */
+:root{
+  --green:#39ff14;
+  --cyan:#00fff7;
+  --pink:#ff1493;
+  --gold:#ffd700;
+  --bg1:#02030a;
+  --bg2:#16062d;
+  --bg3:#031326;
+}
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#03050f;
+  color:#fff;
+  user-select:none;
+  -webkit-user-select:none;
+}
+button,a{font-family:inherit}
+button{outline:0}
+img{display:block}
+
+/* =========================
+   پس زمینه اصلی بازی
+========================= */
+#app{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(0,255,247,.10),transparent 27%),
+    radial-gradient(circle at 85% 75%,rgba(255,20,147,.11),transparent 28%),
+    linear-gradient(135deg,var(--bg1),var(--bg2) 50%,var(--bg3));
+}
+#stars,#rain{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle 2s ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.15;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.5)}
+}
+
+/* =========================
+   صفحات
+========================= */
+.page{
+  position:absolute;
+  inset:0;
+  display:none;
+  width:100%;
+  height:100%;
+  overflow:auto;
+  padding:18px 14px 28px;
+  z-index:5;
+  -webkit-overflow-scrolling:touch;
+}
+.page.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* =========================================================
+   صفحه اول (Splash)
+========================================================= */
+#startScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 15px;
+    overflow-y: auto;
+    z-index: 6;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 25%, #e1bee7 50%, #d1c4e9 75%, #ffe0f0 100%);
+    background-size: 400% 400%;
+    animation: bgShift 15s ease infinite;
+    color: #4a3f46;
+}
+@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.color-bubbles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+.color-bubble {
+    position: absolute;
+    border-radius: 50%;
+    animation: colorBubbleFloat 22s infinite ease-in-out;
+    opacity: 0.45;
+    filter: blur(2px);
+    box-shadow: 0 0 40px currentColor;
+}
+.cb1 { width: 120px; height: 120px; background: radial-gradient(circle, #f8bbd0, #f06292); color: #f8bbd0; left: 4%; top: 8%; }
+.cb2 { width: 85px; height: 85px; background: radial-gradient(circle, #e1bee7, #ba68c8); color: #e1bee7; right: 7%; top: 12%; animation-delay: 2s; }
+.cb3 { width: 135px; height: 135px; background: radial-gradient(circle, #b2ebf2, #4dd0e1); color: #b2ebf2; left: 8%; bottom: 12%; animation-delay: 4s; }
+.cb4 { width: 100px; height: 100px; background: radial-gradient(circle, #ffe0b2, #ffb74d); color: #ffe0b2; right: 4%; bottom: 18%; animation-delay: 6s; }
+.cb5 { width: 75px; height: 75px; background: radial-gradient(circle, #f8bbd0, #f06292); color: #f8bbd0; left: 42%; top: 5%; animation-delay: 8s; }
+.cb6 { width: 110px; height: 110px; background: radial-gradient(circle, #d1c4e9, #9575cd); color: #d1c4e9; right: 28%; top: 55%; animation-delay: 10s; }
+.cb7 { width: 65px; height: 65px; background: radial-gradient(circle, #ffccbc, #ff8a65); color: #ffccbc; left: 55%; bottom: 8%; animation-delay: 12s; }
+@keyframes colorBubbleFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(45px, -65px) scale(1.2); }
+    50% { transform: translate(-35px, -105px) scale(0.9); }
+    75% { transform: translate(55px, -55px) scale(1.1); }
+}
+.color-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+.color-star {
+    position: absolute;
+    font-size: 22px;
+    animation: colorStarTwinkle 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+@keyframes colorStarTwinkle {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.4); opacity: 1; }
+}
+.start-container {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255,255,255,0.96);
+    border-radius: 35px;
+    padding: 26px 20px;
+    box-shadow: 0 25px 80px rgba(180,100,150,0.35), 0 0 60px rgba(240,150,200,0.3);
+    text-align: center;
+    position: relative;
+    border: 4px solid transparent;
+    background-clip: padding-box;
+    animation: fadeIn 0.6s ease;
+    z-index: 2;
+    margin: auto;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.start-container::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 35px;
+    padding: 4px;
+    background: linear-gradient(135deg, #f06292, #ffb74d, #ba68c8, #4dd0e1, #f06292);
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderRotate 5s linear infinite;
+    z-index: -1;
+}
+@keyframes borderRotate {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+.teacher-photo-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 16px;
+}
+.teacher-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid #f06292;
+    background: linear-gradient(135deg, #f8bbd0, #f06292);
+    box-shadow: 0 8px 30px rgba(240,98,146,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+.teacher-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.photo-ring {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 3px dashed #f06292;
+    animation: ringRotate 12s linear infinite;
+    z-index: 1;
+}
+.photo-ring.ring2 {
+    inset: -20px;
+    border: 3px dotted #ba68c8;
+    animation: ringRotate 18s linear infinite reverse;
+}
+.photo-ring.ring3 {
+    inset: -30px;
+    border: 2px dotted #ffb74d;
+    animation: ringRotate 25s linear infinite;
+}
+@keyframes ringRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.game-title {
+    font-size: 24px;
+    margin: 10px 0 6px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #f06292, #ba68c8, #4dd0e1, #ffb74d, #f06292);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleShine 3s linear infinite;
+}
+@keyframes titleShine {
+    to { background-position: 300% center; }
+}
+.game-subtitle {
+    font-size: 13px;
+    color: #8a7a82;
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+.info-box {
+    background: linear-gradient(135deg, #fff5f8, #fce4ec);
+    border-radius: 20px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    border: 2px dashed #f06292;
+    box-shadow: inset 0 0 15px rgba(240,98,146,0.1);
+}
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 0;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+.info-row + .info-row { border-top: 1px dashed #f8bbd0; }
+.info-icon { font-size: 18px; }
+.info-label { color: #8a7a82; font-weight: bold; }
+.teacher-name { color: #c2185b; font-weight: 800; font-size: 15px; }
+.teacher-phone { color: #f06292; font-weight: bold; direction: ltr; font-size: 15px; }
+.big-btn {
+    background: linear-gradient(135deg, #f06292, #ba68c8, #f06292);
+    background-size: 200% 200%;
+    color: #fff;
+    border: none;
+    padding: 14px 38px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #ad1457, 0 15px 35px rgba(240,98,146,0.45);
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    animation: btnGradient 3s ease infinite;
+    position: relative;
+    overflow: hidden;
+    margin: 8px 0;
+    transition: transform 0.15s;
+}
+@keyframes btnGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+.big-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: btnShine 3s linear infinite;
+}
+@keyframes btnShine { to { left: 100%; } }
+.big-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #ad1457; }
+.logo-wrapper {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px dashed #f8bbd0;
+}
+.logo-fallback {
+    font-size: 16px;
+    display: inline-block;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #f06292, #ba68c8);
+    border-radius: 16px;
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(240,98,146,0.3);
+}
+.copyright { font-size: 11px; color: #a08a96; margin-top: 10px; }
+
+/* دکمه موسیقی */
+.music-toggle {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f06292, #ba68c8);
+    color: #fff;
+    border: 3px solid #fff;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(240,98,146,0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    padding: 0;
+}
+.music-toggle:active { transform: scale(0.95); }
+.music-toggle.muted {
+    background: linear-gradient(135deg, #ce93d8, #ab47bc);
+    opacity: 0.8;
+}
+
+/* =========================
+   هدر بازی
+========================= */
+.game-header{
+  width:min(720px,100%);
+  flex:0 0 auto;
+  text-align:center;
+}
+.title{
+  margin:6px 0 10px;
+  color:var(--cyan);
+  font-size:clamp(20px,5.5vw,30px);
+  line-height:1.5;
+  font-weight:900;
+  text-shadow:0 0 8px var(--cyan),0 0 22px rgba(0,255,247,.55);
+}
+.score{
+  color:var(--gold);
+  font-size:18px;
+  font-weight:900;
+  text-shadow:0 0 10px var(--gold);
+}
+.progress{
+  width:100%;
+  height:11px;
+  margin:10px 0 16px;
+  overflow:hidden;
+  border:1px solid var(--cyan);
+  border-radius:20px;
+  background:#06151e;
+  box-shadow:0 0 9px rgba(0,255,247,.35);
+}
+.progress-fill{
+  width:0%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--green),var(--cyan),var(--gold));
+  transition:width .35s ease;
+}
+
+/* =========================
+   ساعت
+========================= */
+.clock-wrapper{
+  width:min(340px,82vw);
+  height:min(340px,82vw);
+  margin:6px auto 18px;
+  position:relative;
+  flex:0 0 auto;
+  filter:drop-shadow(0 0 25px rgba(0,255,247,.55));
+}
+.clock-svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.clock-rim{
+  fill:url(#rimGradient);
+  stroke:#00fff7;
+  stroke-width:5;
+}
+.clock-face{
+  fill:#fffdf6;
+  stroke:#0b6a72;
+  stroke-width:3;
+}
+.hour-num{
+  fill:#0b6a72;
+  font-weight:900;
+  font-family:Tahoma,Arial,sans-serif;
+  text-anchor:middle;
+  dominant-baseline:central;
+}
+.tick{
+  stroke:#0b6a72;
+  stroke-width:2;
+}
+.tick-major{
+  stroke:#ff1493;
+  stroke-width:4;
+}
+.hand{
+  transform-origin: 200px 200px;
+  transition: transform 0.9s cubic-bezier(.34,1.56,.64,1);
+}
+.hand-hour line{
+  stroke:#ff1493;
+  stroke-width:11;
+  stroke-linecap:round;
+  filter:drop-shadow(0 0 4px #ff1493);
+}
+.hand-minute line{
+  stroke:#0b6a72;
+  stroke-width:6;
+  stroke-linecap:round;
+}
+.hand-center{
+  fill:#ffd700;
+  stroke:#b8860b;
+  stroke-width:2;
+}
+.hand-center-inner{
+  fill:#ff1493;
+}
+
+/* =========================
+   دکمه‌های ساعت
+========================= */
+.hour-picker{
+  width:min(720px,100%);
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:8px;
+  margin:6px 0 10px;
+  flex:0 0 auto;
+}
+.hour-chip{
+  padding:12px 0;
+  border:2px solid rgba(0,255,247,.6);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(0,255,247,.08),rgba(255,20,147,.08));
+  color:var(--cyan);
+  font-size:18px;
+  font-weight:900;
+  cursor:pointer;
+  text-align:center;
+  box-shadow:0 0 12px rgba(0,255,247,.18);
+  transition:.18s;
+}
+.hour-chip:active{ transform:scale(.95); }
+.hour-chip.selected{
+  border-color:var(--gold);
+  color:var(--gold);
+  box-shadow:0 0 22px rgba(255,215,0,.65);
+  background:linear-gradient(145deg,rgba(255,215,0,.18),rgba(255,20,147,.10));
+}
+
+/* =========================
+   پاسخ‌های چهارگزینه‌ای
+========================= */
+.quiz-options{
+  width:min(620px,100%);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin:8px 0 12px;
+  flex:0 0 auto;
+}
+.quiz-btn{
+  padding:18px 10px;
+  border:2px solid rgba(0,255,247,.6);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(0,255,247,.08),rgba(255,20,147,.08));
+  color:#fff;
+  font-size:24px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 0 14px rgba(0,255,247,.16);
+  transition:.18s;
+  font-family:inherit;
+}
+.quiz-btn:active{ transform:scale(.96); }
+.quiz-btn.right{
+  border-color:var(--green);
+  background:linear-gradient(145deg,rgba(57,255,20,.25),rgba(0,255,247,.12));
+  box-shadow:0 0 28px var(--green);
+  animation:zoomRight .55s ease;
+}
+.quiz-btn.wrong{
+  border-color:#ff1744;
+  background:linear-gradient(145deg,rgba(255,23,68,.22),rgba(0,0,0,.2));
+  box-shadow:0 0 25px rgba(255,23,68,.6);
+  animation:shake .45s ease;
+}
+@keyframes zoomRight{ 50%{transform:scale(1.06)} }
+@keyframes shake{
+  20%,60%{transform:translateX(10px)}
+  40%,80%{transform:translateX(-10px)}
+}
+
+/* =========================
+   دکمه‌های عمومی
+========================= */
+.main-button{
+  padding:13px 30px;
+  margin:6px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(135deg,#f06292,#ba68c8);
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 0 #ad1457,0 12px 25px rgba(240,98,146,0.4);
+  font-family:inherit;
+  transition:transform .15s;
+}
+.main-button:active{ transform:translateY(4px); box-shadow:0 2px 0 #ad1457; }
+
+/* =========================
+   صفحه پایان
+========================= */
+.final{
+  justify-content:center;
+  text-align:center;
+}
+.final-title{
+  margin:14px 0 8px;
+  font-size:27px;
+  font-weight:900;
+  background:linear-gradient(90deg,var(--green),var(--cyan),var(--gold),var(--green));
+  background-size:300% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:gradientMove 4s linear infinite;
+}
+@keyframes gradientMove{ to{ background-position:300% center; } }
+.final-score{
+  padding:13px 27px;
+  margin:8px 0 15px;
+  border:2px solid var(--cyan);
+  border-radius:18px;
+  color:var(--cyan);
+  font-size:23px;
+  font-weight:900;
+  box-shadow:0 0 20px rgba(0,255,247,.45);
+}
+.trophy{
+  font-size:90px;
+  filter:drop-shadow(0 0 25px #ffd700);
+  animation:popIn .8s ease;
+}
+@keyframes popIn{
+  from{transform:scale(.2);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* =========================
+   امتیاز شناور
+========================= */
+.float-score{
+  position:fixed;
+  z-index:3100;
+  color:var(--green);
+  font-size:28px;
+  font-weight:900;
+  text-shadow:0 0 12px var(--green);
+  pointer-events:none;
+  animation:floatUp 1s ease forwards;
+}
+@keyframes floatUp{
+  to{transform:translateY(-80px);opacity:0}
+}
+
+/* =========================
+   ایموجی باران
+========================= */
+.rain-emoji{
+  position:absolute;
+  top:-55px;
+  pointer-events:none;
+  animation-name:fall;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
+}
+@keyframes fall{
+  to{ transform:translateY(115vh) rotate(720deg); opacity:.95; }
+}
+
+/* =========================
+   موبایل
+========================= */
+@media(max-width:600px){
+  .page{padding:12px 9px 20px}
+  .hour-picker{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .hour-chip{ font-size:16px; padding:10px 0; }
+  .quiz-options{ gap:10px; }
+  .quiz-btn{ font-size:20px; padding:14px 8px; }
+}
+@media(max-width:380px){
+  .hour-picker{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+  .hour-chip{ font-size:14px; padding:8px 0; }
+  .quiz-btn{ font-size:18px; }
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+  <div id="stars"></div>
+  <div id="rain"></div>
+
+  <!-- ================= صفحه اول ================= -->
+  <div id="startScreen">
+    <div class="color-bubbles">
+      <div class="color-bubble cb1"></div>
+      <div class="color-bubble cb2"></div>
+      <div class="color-bubble cb3"></div>
+      <div class="color-bubble cb4"></div>
+      <div class="color-bubble cb5"></div>
+      <div class="color-bubble cb6"></div>
+      <div class="color-bubble cb7"></div>
+    </div>
+
+    <div class="color-stars" id="colorStars"></div>
+
+    <div class="start-container">
+      <div class="teacher-photo-wrapper">
+        <div class="teacher-photo" id="teacherPhoto">👩‍🏫</div>
+        <div class="photo-ring"></div>
+        <div class="photo-ring ring2"></div>
+        <div class="photo-ring ring3"></div>
+      </div>
+
+      <h1 class="game-title">⏰ بازی آموزش ساعت</h1>
+      <p class="game-subtitle">پیش دبستانی</p>
+
+      <div class="info-box">
+        <div class="info-row">
+          <span class="info-icon">👩‍🏫</span>
+          <span class="info-label">مربی:</span>
+          <span class="teacher-name">الناز حسینعلی</span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📞</span>
+          <span class="info-label">تماس:</span>
+          <span class="teacher-phone">۰۹۳۰۵۰۶۶۴۳۲</span>
+        </div>
+      </div>
+
+      <button id="startBtn" class="big-btn">🎮 شروع بازی</button>
+
+      <div class="logo-wrapper">
+        <div class="logo-fallback" id="logoFallback">🕐 لوگو 🕐</div>
+      </div>
+      <div class="copyright">© ۱۴۰۴ - مربی الناز حسینعلی</div>
+    </div>
+  </div>
+
+  <!-- دکمه موسیقی -->
+  <button id="musicToggle" class="music-toggle" title="روشن/خاموش موسیقی">🔇</button>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="bg-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ================= صفحه یادگیری ================= -->
+  <section id="page-learn" class="page">
+    <div class="game-header">
+      <h1 class="title">یاد بگیر! عقربه بلند روی ۱۲ است</h1>
+      <div class="score">امتیاز: <span id="scoreLearn">۰</span></div>
+      <div class="progress"><div id="progressLearn" class="progress-fill"></div></div>
+    </div>
+
+    <div class="clock-wrapper">
+      <svg class="clock-svg" viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="rimGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00fff7" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#0b6a72" stop-opacity="0.95"/>
+          </radialGradient>
+        </defs>
+        <circle class="clock-rim" cx="200" cy="200" r="190"/>
+        <circle class="clock-face" cx="200" cy="200" r="172"/>
+        <g id="ticksLearn"></g>
+        <g id="numbersLearn"></g>
+        <g class="hand hand-minute" id="minuteHandLearn">
+          <line x1="200" y1="200" x2="200" y2="70"/>
+        </g>
+        <g class="hand hand-hour" id="hourHandLearn">
+          <line x1="200" y1="200" x2="200" y2="110"/>
+        </g>
+        <circle class="hand-center" cx="200" cy="200" r="14"/>
+        <circle class="hand-center-inner" cx="200" cy="200" r="7"/>
+      </svg>
+    </div>
+
+    <div class="hour-picker" id="hourPickerLearn"></div>
+    <p style="color:var(--gold);font-weight:bold;margin:4px 0 10px;">یک ساعت را انتخاب کن تا عقربه حرکت کند ⬇️</p>
+  </section>
+
+  <!-- ================= صفحه بازی ================= -->
+  <section id="page-quiz" class="page">
+    <div class="game-header">
+      <h1 class="title">⏰ ساعت چند است؟</h1>
+      <div class="score">امتیاز: <span id="scoreQuiz">۰</span></div>
+      <div class="progress"><div id="progressQuiz" class="progress-fill"></div></div>
+    </div>
+
+    <div class="clock-wrapper">
+      <svg class="clock-svg" viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="rimGradient2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00fff7" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#0b6a72" stop-opacity="0.95"/>
+          </radialGradient>
+        </defs>
+        <circle class="clock-rim" cx="200" cy="200" r="190"/>
+        <circle class="clock-face" cx="200" cy="200" r="172"/>
+        <g id="ticksQuiz"></g>
+        <g id="numbersQuiz"></g>
+        <g class="hand hand-minute" id="minuteHandQuiz">
+          <line x1="200" y1="200" x2="200" y2="70"/>
+        </g>
+        <g class="hand hand-hour" id="hourHandQuiz">
+          <line x1="200" y1="200" x2="200" y2="110"/>
+        </g>
+        <circle class="hand-center" cx="200" cy="200" r="14"/>
+        <circle class="hand-center-inner" cx="200" cy="200" r="7"/>
+      </svg>
+    </div>
+
+    <div class="quiz-options" id="quizOptions"></div>
+  </section>
+
+  <!-- ================= پایان ================= -->
+  <section id="page-final" class="page final">
+    <div class="trophy">🏆</div>
+    <div class="final-title">آفرین! تو ساعت‌ها را یاد گرفتی 🌟</div>
+    <div class="final-score">امتیاز نهایی: <span id="finalScore">۰</span></div>
+    <button id="restartButton" class="main-button" type="button">بازی مجدد</button>
+    <button id="homeButton" class="main-button" type="button">بازگشت به خانه</button>
+  </section>
+</div>
+
+<script>
+"use strict";
+
+/* ==========================================================
+   ابزارهای کمکی
+========================================================== */
+function byId(id){ return document.getElementById(id); }
+function faNumber(n){ return String(n).replace(/[0-9]/g,function(d){ return "۰۱۲۳۴۵۶۷۸۹"[Number(d)]; }); }
+
+/* ==========================================================
+   ستاره‌های پس‌زمینه
+========================================================== */
+(function createStars(){
+  var container=byId("stars");
+  for(var i=0;i<70;i++){
+    var star=document.createElement("span");
+    star.className="star";
+    star.style.left=(Math.random()*100)+"%";
+    star.style.top=(Math.random()*100)+"%";
+    star.style.animationDelay=(Math.random()*2)+"s";
+    star.style.opacity=(.15+Math.random()*.75);
+    container.appendChild(star);
+  }
+})();
+
+/* ==========================================================
+   ساخت ستاره‌های رنگی صفحه اول
+========================================================== */
+(function(){
+  var c=byId("colorStars");
+  if(!c) return;
+  var colors=["#f06292","#ffb74d","#4dd0e1","#ba68c8","#f8bbd0","#ff8a65"];
+  var emojis=["⭐","✨","🌟","💫","🌈","💧","☁️","🌸","💖","🦋","⏰","🕐"];
+  for(var i=0;i<26;i++){
+    var s=document.createElement("div");
+    s.className="color-star";
+    s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    s.style.fontSize=(13+Math.random()*12)+"px";
+    s.style.color=colors[Math.floor(Math.random()*colors.length)];
+    s.style.animationDelay=Math.random()*3+"s";
+    s.style.animationDuration=(2+Math.random()*2)+"s";
+    c.appendChild(s);
+  }
+})();
+
+/* ==========================================================
+   عکس مربی (اختیاری)
+========================================================== */
+(function(){
+  var teacherEl=byId("teacherPhoto");
+  if(!teacherEl) return;
+  var img=new Image();
+  img.onload=function(){
+    teacherEl.textContent="";
+    img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%;";
+    teacherEl.appendChild(img);
+  };
+  img.src="teacher.jpg";
+})();
+
+/* ==========================================================
+   لوگو (اختیاری)
+========================================================== */
+(function(){
+  var logoFallback=byId("logoFallback");
+  if(!logoFallback) return;
+  var img=new Image();
+  img.onload=function(){
+    img.style.cssText="max-width:120px;height:auto;";
+    logoFallback.parentNode.replaceChild(img,logoFallback);
+  };
+  img.src="logo.png";
+})();
+
+/* ==========================================================
+   صداهای افکت
+========================================================== */
+var audioContext=null;
+function getAudioContext(){
+  if(!audioContext){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return null;
+    audioContext=new AC();
+  }
+  if(audioContext.state==="suspended"){ audioContext.resume(); }
+  return audioContext;
+}
+function playTone(freq,dur,delay,type,vol){
+  try{
+    var ctx=getAudioContext(); if(!ctx) return;
+    var osc=ctx.createOscillator(); var gain=ctx.createGain();
+    var start=ctx.currentTime+(delay||0);
+    osc.type=type||"sine";
+    osc.frequency.setValueAtTime(freq,start);
+    gain.gain.setValueAtTime(vol||0.05,start);
+    gain.gain.exponentialRampToValueAtTime(0.001,start+dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(start); osc.stop(start+dur);
+  }catch(e){}
+}
+function clickSound(){ playTone(600,.07,0,"sine",.045); }
+function successSound(){ playTone(880,.13,0,"sine",.07); playTone(1320,.18,.14,"sine",.07); }
+function errorSound(){ playTone(200,.25,0,"sawtooth",.05); }
+function tickSound(){ playTone(1000,.03,0,"square",.02); }
+
+/* ==========================================================
+   پخش وویس ساعت (hour-1.mp3 تا hour-12.mp3)
+========================================================== */
+var hourVoiceAudio=null;
+
+function playHourVoice(hour){
+  // توقف پخش قبلی
+  if(hourVoiceAudio){
+    try{
+      hourVoiceAudio.pause();
+      hourVoiceAudio.currentTime=0;
+    }catch(e){}
+  }
+  var src="hour-"+hour+".mp3";
+  hourVoiceAudio=new Audio(src);
+  hourVoiceAudio.volume=1;
+  var p=hourVoiceAudio.play();
+  if(p!==undefined && typeof p.catch==="function"){
+    p.catch(function(){
+      // اگر فایل نبود، از Speech Synthesis استفاده کن
+      speakHourFallback(hour);
+    });
+  }
+}
+
+/* پشتیبان: اگر فایل mp3 نبود، از موتور گفتار مرورگر استفاده کن */
+function speakHourFallback(hour){
+  try{
+    if(!window.speechSynthesis) return;
+    var names=["یک","دو","سه","چهار","پنج","شش","هفت","هشت","نه","ده","یازده","دوازده"];
+    var utter=new SpeechSynthesisUtterance("ساعت "+names[hour-1]);
+    utter.lang="fa-IR";
+    utter.rate=0.9;
+    utter.pitch=1.1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+  }catch(e){}
+}
+
+/* ==========================================================
+   ایموجی باران
+========================================================== */
+function emojiRain(count){
+  var list=["🎉","🎊","🌟","✨","🎈","💚","🏆","🌈","⭐","💫","⏰","🕐"];
+  var rain=byId("rain"); var total=count||40;
+  for(var i=0;i<total;i++){
+    var item=document.createElement("span");
+    item.className="rain-emoji";
+    item.textContent=list[Math.floor(Math.random()*list.length)];
+    item.style.left=(Math.random()*100)+"%";
+    item.style.fontSize=(20+Math.random()*16)+"px";
+    item.style.animationDuration=(2+Math.random()*2)+"s";
+    item.style.animationDelay=(Math.random()*.5)+"s";
+    rain.appendChild(item);
+    (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },4800); })(item);
+  }
+}
+
+/* ==========================================================
+   امتیاز شناور
+========================================================== */
+function showFloatingScore(text){
+  var item=document.createElement("div");
+  item.className="float-score";
+  item.textContent=text;
+  item.style.left=(25+Math.random()*50)+"%";
+  item.style.top="18%";
+  document.body.appendChild(item);
+  setTimeout(function(){ if(item.parentNode) item.parentNode.removeChild(item); },1100);
+}
+
+/* ==========================================================
+   وضعیت بازی
+========================================================== */
+var state={
+  page:"splash",
+  score:0,
+  currentHour:1,
+  quizHour:1,
+  quizRound:0,
+  totalQuizRounds:8,
+  learningStarted:false,
+  quizBusy:false
+};
+
+/* ==========================================================
+   ساخت ساعت SVG
+========================================================== */
+function buildClockParts(ticksGroupId,numbersGroupId){
+  var ticksGroup=byId(ticksGroupId);
+  var numbersGroup=byId(numbersGroupId);
+  if(!ticksGroup||!numbersGroup) return;
+  ticksGroup.innerHTML="";
+  numbersGroup.innerHTML="";
+
+  var cx=200, cy=200;
+
+  for(var i=0;i<60;i++){
+    var angle=(i*6)*Math.PI/180;
+    var isMajor=(i%5===0);
+    var outer=172;
+    var inner=isMajor?156:164;
+    var x1=cx+Math.sin(angle)*outer;
+    var y1=cy-Math.cos(angle)*outer;
+    var x2=cx+Math.sin(angle)*inner;
+    var y2=cy-Math.cos(angle)*inner;
+    var line=document.createElementNS("http://www.w3.org/2000/svg","line");
+    line.setAttribute("x1",x1);
+    line.setAttribute("y1",y1);
+    line.setAttribute("x2",x2);
+    line.setAttribute("y2",y2);
+    line.setAttribute("class",isMajor?"tick tick-major":"tick");
+    ticksGroup.appendChild(line);
+  }
+
+  for(var h=1;h<=12;h++){
+    var angle2=((h*30)-90)*Math.PI/180;
+    var radius=128;
+    var x=cx+Math.cos(angle2)*radius;
+    var y=cy+Math.sin(angle2)*radius;
+    var text=document.createElementNS("http://www.w3.org/2000/svg","text");
+    text.setAttribute("x",x);
+    text.setAttribute("y",y);
+    text.setAttribute("class","hour-num");
+    text.setAttribute("font-size","34");
+    text.textContent=faNumber(h);
+    numbersGroup.appendChild(text);
+  }
+}
+
+/* ==========================================================
+   تنظیم عقربه ساعت
+========================================================== */
+function setClockHour(hourHandId,hour){
+  var hourHand=byId(hourHandId);
+  if(!hourHand) return;
+  var angle=hour*30;
+  hourHand.style.transform="rotate("+angle+"deg)";
+}
+
+/* ==========================================================
+   مدیریت صفحات
+========================================================== */
+var pageIds=["page-learn","page-quiz","page-final"];
+
+function showPage(pageName){
+  state.page=pageName;
+  var startScreen=byId("startScreen");
+  if(startScreen){
+    startScreen.style.display=(pageName==="splash")?"flex":"none";
+  }
+  for(var i=0;i<pageIds.length;i++){
+    byId(pageIds[i]).classList.remove("active");
+  }
+  if(pageName!=="splash"){
+    byId("page-"+pageName).classList.add("active");
+  }
+  if(pageName==="learn") setupLearn();
+  if(pageName==="quiz") setupQuiz();
+  if(pageName==="final") setupFinal();
+}
+
+/* ==========================================================
+   صفحه یادگیری
+========================================================== */
+function setupLearn(){
+  state.learningStarted=true;
+  byId("scoreLearn").textContent=faNumber(state.score);
+  byId("progressLearn").style.width="0%";
+  buildClockParts("ticksLearn","numbersLearn");
+
+  var picker=byId("hourPickerLearn");
+  picker.innerHTML="";
+  for(var h=1;h<=12;h++){
+    (function(hour){
+      var chip=document.createElement("div");
+      chip.className="hour-chip";
+      chip.textContent=faNumber(hour)+" ساعت";
+      chip.dataset.hour=hour;
+      chip.addEventListener("click",function(){
+        clickSound();
+        selectHour(hour);
+      });
+      picker.appendChild(chip);
+    })(h);
+  }
+
+  selectHour(1);
+}
+
+function selectHour(hour){
+  state.currentHour=hour;
+  tickSound();
+  setClockHour("hourHandLearn",hour);
+
+  // پخش ویس ساعت
+  playHourVoice(hour);
+
+  var chips=document.querySelectorAll("#hourPickerLearn .hour-chip");
+  for(var i=0;i<chips.length;i++){
+    chips[i].classList.toggle("selected",Number(chips[i].dataset.hour)===hour);
+  }
+
+  state.score+=2;
+  byId("scoreLearn").textContent=faNumber(state.score);
+  byId("progressLearn").style.width=((hour/12)*100)+"%";
+
+  if(hour===12){
+    successSound();
+    emojiRain(20);
+    showFloatingScore("+۲");
+    setTimeout(function(){ showPage("quiz"); },1800);
+  }
+}
+
+/* ==========================================================
+   صفحه بازی
+========================================================== */
+function setupQuiz(){
+  state.quizRound=0;
+  state.quizBusy=false;
+  byId("scoreQuiz").textContent=faNumber(state.score);
+  byId("progressQuiz").style.width="0%";
+  buildClockParts("ticksQuiz","numbersQuiz");
+  nextQuizRound();
+}
+
+function nextQuizRound(){
+  if(state.quizRound>=state.totalQuizRounds){
+    byId("progressQuiz").style.width="100%";
+    setTimeout(function(){ showPage("final"); },400);
+    return;
+  }
+  state.quizBusy=false;
+
+  var answer=Math.floor(Math.random()*12)+1;
+  state.quizHour=answer;
+  setClockHour("hourHandQuiz",answer);
+
+  var options=[answer];
+  while(options.length<4){
+    var r=Math.floor(Math.random()*12)+1;
+    if(options.indexOf(r)===-1) options.push(r);
+  }
+  for(var i=options.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=options[i]; options[i]=options[j]; options[j]=tmp;
+  }
+
+  var container=byId("quizOptions");
+  container.innerHTML="";
+  for(var k=0;k<options.length;k++){
+    (function(opt){
+      var btn=document.createElement("button");
+      btn.className="quiz-btn";
+      btn.type="button";
+      btn.textContent=faNumber(opt)+" ساعت";
+      btn.dataset.value=opt;
+      btn.addEventListener("click",function(){ chooseQuiz(btn,opt); });
+      container.appendChild(btn);
+    })(options[k]);
+  }
+
+  byId("progressQuiz").style.width=((state.quizRound/state.totalQuizRounds)*100)+"%";
+}
+
+function chooseQuiz(btn,value){
+  if(state.quizBusy) return;
+  if(value!==state.quizHour){
+    btn.classList.add("wrong");
+    errorSound();
+    setTimeout(function(){ btn.classList.remove("wrong"); },500);
+    return;
+  }
+  state.quizBusy=true;
+  btn.classList.add("right");
+  state.score+=10;
+  byId("scoreQuiz").textContent=faNumber(state.score);
+  byId("progressQuiz").style.width=(((state.quizRound+1)/state.totalQuizRounds)*100)+"%";
+  successSound();
+
+  // پخش ویس ساعت صحیح
+  playHourVoice(state.quizHour);
+
+  showFloatingScore("+۱۰");
+  emojiRain(22);
+  setTimeout(function(){
+    state.quizRound++;
+    nextQuizRound();
+  },1400);
+}
+
+/* ==========================================================
+   پایان
+========================================================== */
+function setupFinal(){
+  byId("finalScore").textContent=faNumber(state.score);
+  setTimeout(function(){ emojiRain(50); },150);
+  setTimeout(function(){ if(state.page==="final") emojiRain(30); },2500);
+}
+
+/* ==========================================================
+   رویدادها
+========================================================== */
+byId("startBtn").addEventListener("click",function(){
+  clickSound();
+  showPage("learn");
+});
+
+byId("restartButton").addEventListener("click",function(){
+  clickSound();
+  state.score=0;
+  state.quizRound=0;
+  state.quizBusy=false;
+  showPage("learn");
+});
+
+byId("homeButton").addEventListener("click",function(){
+  clickSound();
+  state.score=0;
+  state.quizRound=0;
+  state.quizBusy=false;
+  showPage("splash");
+});
+
+/* ==========================================================
+   موسیقی پس‌زمینه
+========================================================== */
+var bgMusic=byId("bgMusic");
+var musicToggle=byId("musicToggle");
+var musicPlaying=false;
+
+function startMusic(){
+  if(!bgMusic) return;
+  bgMusic.volume=0.25;
+  var p=bgMusic.play();
+  if(p!==undefined){
+    p.then(function(){
+      musicPlaying=true;
+      musicToggle.textContent='🎵';
+      musicToggle.classList.remove('muted');
+    }).catch(function(){
+      musicPlaying=false;
+      musicToggle.textContent='🔇';
+      musicToggle.classList.add('muted');
+    });
+  }
+}
+function stopMusic(){
+  if(bgMusic){
+    bgMusic.pause();
+    musicPlaying=false;
+    musicToggle.textContent='🔇';
+    musicToggle.classList.add('muted');
+  }
+}
+
+if(musicToggle){
+  musicToggle.addEventListener('click',function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    if(musicPlaying) stopMusic();
+    else startMusic();
+  });
+}
+
+/* ==========================================================
+   جلوگیری از منو و درگ
+========================================================== */
+document.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+document.addEventListener("dragstart",function(e){ e.preventDefault(); });
+
+/* ==========================================================
+   شروع
+========================================================== */
+document.addEventListener("DOMContentLoaded",function(){
+  for(var i=0;i<pageIds.length;i++){
+    byId(pageIds[i]).classList.remove("active");
+  }
+  var ss=byId("startScreen");
+  if(ss) ss.style.display="flex";
+  state.page="splash";
+});
+</script>
+</body>
+</html>
