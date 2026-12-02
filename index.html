@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آکادمی یوسف | هوش مصنوعی</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+
+        :root {
+            --primary: #6c5ce7;
+            --accent: #00cec9;
+            --gold: #fdcb6e;
+            --telegram: #229ED9;
+            --eitaa: #FF8C00;
+        }
+
+        html, body { overflow-x: hidden; background-color: #050510; }
+        html { scroll-behavior: smooth; }
+
+        body { color: white; line-height: 1.8; }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(5, 5, 16, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            color: var(--gold);
+            animation: fadeInUp 1s ease;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            min-height: 2.6em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a29bfe, #00cec9, #fdcb6e);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 4s ease infinite;
+            text-shadow: none;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+            text-shadow: 0 2px 15px rgba(0,0,0,1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .section-inner {
+            background: rgba(5, 5, 16, 0.4);
+            backdrop-filter: blur(2px);
+            border-radius: 30px;
+            padding: 50px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .section-text { flex: 1; text-align: right; }
+
+        .section-image {
+            flex: 0 0 250px;
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 2px dashed rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s, border-color 0.3s;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .section-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .section-image:hover {
+            transform: scale(1.05);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.9);
+        }
+
+        .section-desc {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .golden-tips {
+            min-height: auto;
+            padding: 100px 0;
+        }
+
+        .golden-tips .section-inner {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .golden-tips .section-text { text-align: center; }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: right;
+        }
+
+        .tips-list li {
+            margin-bottom: 18px;
+            padding-right: 35px;
+            position: relative;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+
+        .tips-list li::before {
+            content: "✨";
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 1.2rem;
+        }
+
+        .contact-section {
+            min-height: auto;
+            padding: 90px 0;
+        }
+
+        .contact-section .section-inner {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .contact-section .section-desc {
+            margin-bottom: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-hint {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 22px;
+            background: rgba(253, 203, 110, 0.08);
+            border: 1px dashed rgba(253, 203, 110, 0.4);
+            border-radius: 50px;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        .contact-hint .pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 0 0 rgba(253, 203, 110, 0.7);
+            animation: hintPulse 1.8s infinite;
+        }
+
+        @keyframes hintPulse {
+            0% { box-shadow: 0 0 0 0 rgba(253, 203, 110, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(253, 203, 110, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(253, 203, 110, 0); }
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            position: relative;
+            z-index: 3;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            will-change: opacity, transform;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dot-nav {
+            position: fixed;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 900;
+        }
+
+        .dot-nav a {
+            display: block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 1px solid rgba(255,255,255,0.35);
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .dot-nav a:hover,
+        .dot-nav a.active {
+            background: var(--gold);
+            transform: scale(1.35);
+            box-shadow: 0 0 12px rgba(253, 203, 110, 0.7);
+        }
+
+        .dot-nav a .dot-label {
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%) translateX(6px);
+            background: rgba(5,5,16,0.9);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dot-nav a:hover .dot-label {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            left: 24px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 950;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: opacity 0.35s, transform 0.35s, box-shadow 0.35s;
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.5);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            box-shadow: 0 10px 28px rgba(108, 92, 231, 0.8);
+        }
+
+        .typing-caret {
+            display: inline-block;
+            width: 3px;
+            height: 0.9em;
+            background: var(--gold);
+            margin-right: 4px;
+            vertical-align: middle;
+            animation: blinkCaret 0.8s step-end infinite;
+        }
+
+        @keyframes blinkCaret { 50% { opacity: 0; } }
+
+        .fab-wrap {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            z-index: 960;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fab-main {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.55), 0 0 0 0 rgba(108, 92, 231, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            animation: fabPulse 2.6s infinite;
+            position: relative;
+        }
+
+        @keyframes fabPulse {
+            0% { box-shadow: 0 8px 24px rgba(108, 92, 231, 0.55), 0 0 0 0 rgba(108, 92, 231, 0.45); }
+            70% { box-shadow: 0 8px 24px rgba(108, 92, 231, 0.55), 0 0 0 18px rgba(108, 92, 231, 0); }
+            100% { box-shadow: 0 8px 24px rgba(108, 92, 231, 0.55), 0 0 0 0 rgba(108, 92, 231, 0); }
+        }
+
+        .fab-main:hover { transform: scale(1.08); }
+
+        .fab-main .icon-close {
+            position: absolute;
+            opacity: 0;
+            transform: rotate(-90deg) scale(0.5);
+            transition: opacity 0.25s, transform 0.25s;
+            font-size: 1.4rem;
+        }
+        .fab-main .icon-chat {
+            opacity: 1;
+            transform: rotate(0) scale(1);
+            transition: opacity 0.25s, transform 0.25s;
+        }
+
+        .fab-wrap.open .fab-main .icon-chat { opacity: 0; transform: rotate(90deg) scale(0.5); }
+        .fab-wrap.open .fab-main .icon-close { opacity: 1; transform: rotate(0) scale(1); }
+        .fab-wrap.open .fab-main { animation: none; }
+
+        .fab-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .fab-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.15);
+            opacity: 0;
+            transform: translateY(20px) scale(0.6);
+            pointer-events: none;
+            transition: opacity 0.28s, transform 0.28s, box-shadow 0.28s;
+            position: relative;
+        }
+
+        .fab-wrap.open .fab-item {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .fab-wrap.open .fab-item:nth-child(1) { transition-delay: 0.06s; }
+        .fab-wrap.open .fab-item:nth-child(2) { transition-delay: 0.12s; }
+
+        .fab-item:hover { transform: scale(1.1); box-shadow: 0 10px 24px rgba(0,0,0,0.6); }
+        .fab-telegram { background: var(--telegram); }
+        .fab-eitaa   { background: var(--eitaa); }
+
+        .fab-item .fab-tip {
+            position: absolute;
+            right: 64px;
+            background: rgba(5,5,16,0.92);
+            color: #fff;
+            font-size: 0.78rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .fab-item:hover .fab-tip { opacity: 1; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; min-height: 2.8em; }
+            .section-inner { flex-direction: column-reverse; padding: 30px; gap: 30px; }
+            .section-text { text-align: center; }
+            .section-image { width: 180px; height: 180px; flex: 0 0 180px; }
+            .section-title { font-size: 1.8rem; }
+
+            .dot-nav { left: 8px; gap: 10px; }
+            .dot-nav a { width: 10px; height: 10px; }
+            .dot-nav a .dot-label { display: none; }
+
+            .back-to-top { bottom: 18px; left: 14px; width: 42px; height: 42px; font-size: 1.1rem; }
+
+            .fab-wrap { bottom: 18px; right: 14px; }
+            .fab-main { width: 54px; height: 54px; font-size: 1.4rem; }
+            .fab-item { width: 46px; height: 46px; font-size: 1.15rem; }
+            .fab-item .fab-tip { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; }
+            .typing-caret { display: none; }
+            .fab-main { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <nav class="dot-nav" id="dotNav" aria-label="ناوبری بخش‌ها">
+        <a href="#hero" data-nav="hero"><span class="dot-label">خانه</span></a>
+        <a href="#s1" data-nav="s1"><span class="dot-label">هوش مصنوعی</span></a>
+        <a href="#s2" data-nav="s2"><span class="dot-label">کلیپ کوتاه</span></a>
+        <a href="#s3" data-nav="s3"><span class="dot-label">عکس و ادیت</span></a>
+        <a href="#s4" data-nav="s4"><span class="dot-label">استیکر</span></a>
+        <a href="#s5" data-nav="s5"><span class="dot-label">آموزش</span></a>
+        <a href="#s6" data-nav="s6"><span class="dot-label">پاورپوینت</span></a>
+        <a href="#s7" data-nav="s7"><span class="dot-label">تبدیل PDF</span></a>
+        <a href="#s8" data-nav="s8"><span class="dot-label">خلاصه‌نویسی</span></a>
+        <a href="#s9" data-nav="s9"><span class="dot-label">جزوه</span></a>
+        <a href="#tips" data-nav="tips"><span class="dot-label">نکات طلایی</span></a>
+        <a href="#contact" data-nav="contact"><span class="dot-label">ارتباط</span></a>
+    </nav>
+
+    <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">↑</button>
+
+    <div class="fab-wrap" id="fabWrap">
+        <div class="fab-items">
+            <a href="https://t.me/yousef_vp_1999" target="_blank" rel="noopener noreferrer" class="fab-item fab-telegram" aria-label="تلگرام">
+                ✈<span class="fab-tip">تلگرام</span>
+            </a>
+            <a href="https://eitaa.com/yousef_vp_1999" target="_blank" rel="noopener noreferrer" class="fab-item fab-eitaa" aria-label="ایتا">
+                📨<span class="fab-tip">ایتا</span>
+            </a>
+        </div>
+        <button class="fab-main" id="fabMain" aria-label="راه‌های ارتباطی" aria-expanded="false">
+            <span class="icon-chat">💬</span>
+            <span class="icon-close">✕</span>
+        </button>
+    </div>
+
+    <header id="hero">
+        <div class="container">
+            <div class="hero-badge">🚀 آکادمی شخصی یوسف</div>
+            <h1><span id="typedHeader"></span><span class="typing-caret" id="typingCaret"></span></h1>
+            <p>من یوسف هستم، عاشق هوش مصنوعی و ساخت محتوای خلاقانه. اینجا مجموعه‌ای از خدماتی است که با عشق و تخصص برای شما آماده کرده‌ام. با اسکرول کردن، هزاران ذره به هم می‌پیوندند و شکلی تازه می‌سازند؛ گویی مغز دیجیتال در حال بیدار شدن است.</p>
+        </div>
+    </header>
+
+    <section class="content-section reveal" data-shape="robot" id="s1">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">کار با <span class="gradient-text">هوش مصنوعی</span></h2>
+                    <p class="section-desc">هوش مصنوعی تنها یک فناوری نیست؛ نگاهی تازه به توانایی ذهن است. من با ابزارهای هوش مصنوعی کار می‌کنم تا ایده‌های شما را به واقعیت تبدیل کنم. از تولید محتوا تا تحلیل داده، از طراحی تا شخصی‌سازی، همراه شما هستم تا از این قدرت شگفت‌انگیز بهترین استفاده را ببرید.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="robot.jpg" alt="هوش مصنوعی"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section reveal" data-shape="camera" id="s2">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">ساخت کلیپ <span class="gradient-text">کوتاه</span></h2>
+                    <p class="section-desc">کلیپ‌های کوتاه، زبان امروز دنیای دیجیتال هستند. من با استفاده از هوش مصنوعی و ابزارهای حرفه‌ای، کلیپ‌های تبلیغاتی یا شخصی جذاب و تأثیرگذار برای شما می‌سازم. از ایده تا اجرا، همه‌چیز را به شکلی خلاقانه و متناسب با برند شما آماده می‌کنم.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="camera.jpg" alt="ساخت کلیپ"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section reveal" data-shape="frame" id="s3">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">عکس و <span class="gradient-text">ادیت</span></h2>
+                    <p class="section-desc">از طراحی پوسترهای تبلیغاتی تا ادیت عکس‌های شخصی، من با ابزارهای هوش مصنوعی و خلاقیت خودم، تصاویری خلق می‌کنم که پیام شما را به بهترین شکل منتقل کنند. بنرهای چشمنواز، پوسترهای حرفه‌ای و ادیت‌های دقیق، همه با کیفیت بالا.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="frame.jpg" alt="عکس و ادیت"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section reveal" data-shape="smiley" id="s4">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">استیکر و <span class="gradient-text">پک استیکر</span></h2>
+                    <p class="section-desc">استیکرها زبان عاطفی چت‌ها هستند. من با استفاده از هوش مصنوعی، استیکرهای سفارشی و پک‌های استیکر تبلیغاتی یا شخصی برای شما طراحی می‌کنم. از شخصیت‌های بامزه تا لوگوهای برند، هر استیکر می‌تواند پیام شما را با لبخند منتقل کند.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="smiley.jpg" alt="استیکر"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section reveal" data-shape="bulb" id="s5">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">آموزش <span class="gradient-text">هوش مصنوعی</span></h2>
+                    <p class="section-desc">دانش وقتی ارزشمند است که به اشتراک گذاشته شود. من آموزش کار با ابزارهای هوش مصنوعی را به زبانی ساده و کاربردی ارائه می‌دهم. از مبتدی تا پیشرفته، قدم به قدم یاد می‌گیرید چگونه از این فناوری در کار و زندگی خود استفاده کنید.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="bulb.jpg" alt="آموزش"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section reveal" data-shape="chart" id="s6">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">ساخت <span class="gradient-text">پاورپوینت</span></h2>
+                    <p class="section-desc">ارائه‌های حرفه‌ای، کلید موفقیت در جلسات و پروژه‌ها هستند. من پاورپوینت‌های زیبا، ساختارمند و متناسب با موضوع شما طراحی می‌کنم. با استفاده از قالب‌های مدرن و عناصر گرافیکی جذاب، اطلاعات شما را به شکلی تأثیرگذار ارائه می‌دهم.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="chart.jpg" alt="پاورپوینت"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section reveal" data-shape="document" id="s7">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">تبدیل <span class="gradient-text">PDF به Word</span></h2>
+                    <p class="section-desc">تبدیل دقیق و سریع فایل‌های PDF به Word و برعکس، بدون از دست رفتن قالب‌بندی و محتوا. من با ابزارهای حرفه‌ای این کار را برای شما انجام می‌دهم تا در زمان صرفه‌جویی کنید و به راحتی اسناد خود را ویرایش کنید.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="document.jpg" alt="تبدیل PDF"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section reveal" data-shape="brain" id="s8">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">خلاصه‌نویسی <span class="gradient-text">دروس</span></h2>
+                    <p class="section-desc">زمان طلایی است و خلاصه‌نویسی هوشمندانه می‌تواند ساعت‌ها در وقت شما صرفه‌جویی کند. من دروس دانشگاهی شما را به شکلی منظم، دقیق و قابل فهم خلاصه می‌کنم. با استفاده از تکنیک‌های آموزشی و هوش مصنوعی، مطالب کلیدی را استخراج می‌کنم.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="brain.jpg" alt="خلاصه‌نویسی"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section reveal" data-shape="notebook" id="s9">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">تهیه <span class="gradient-text">جزوه</span></h2>
+                    <p class="section-desc">جزوه‌های منظم و کامل، بهترین همراه برای مطالعه هستند. من با دقت و حوصله، جزوه‌های درسی یا آموزشی شما را تهیه می‌کنم؛ با ساختاری منطقی، مثال‌های کاربردی و زبانی ساده. چه برای خودتان و چه برای تدریس، جزوه‌ای حرفه‌ای در اختیار خواهید داشت.</p>
+                </div>
+                <div class="section-image" aria-hidden="true"><img src="notebook.jpg" alt="جزوه"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section golden-tips reveal" data-shape="heart" id="tips">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">نکات <span class="gradient-text">طلایی</span></h2>
+                    <p class="section-desc" style="margin-bottom:30px;">چند نکته برای اینکه زودتر به مشتری وفادار تبدیل شوید:</p>
+                    <ul class="tips-list">
+                        <li>کیفیت را همیشه بر کمیت مقدم بدانید؛ یک کار عالی بهتر از ده کار معمولی است.</li>
+                        <li>ارتباط شفاف و صادقانه با مشتری، اعتماد می‌آفریند.</li>
+                        <li>به وعده‌هایتان عمل کنید و زمان‌بندی را جدی بگیرید.</li>
+                        <li>خلاقیت را با نیاز واقعی مشتری ترکیب کنید تا نتیجه بی‌نظیر شود.</li>
+                        <li>همیشه کمی بیشتر از انتظار انجام دهید؛ همین «کمی بیشتر» شما را متمایز می‌کند.</li>
+                        <li>به بازخوردها گوش دهید و پیوسته یاد بگیرید و بهبود دهید.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section contact-section reveal" data-shape="scatter" id="contact">
+        <div class="container">
+            <div class="section-inner">
+                <div class="section-text">
+                    <h2 class="section-title">راه‌های <span class="gradient-text">ارتباطی</span></h2>
+                    <p class="section-desc">برای سفارش یا مشاورهٔ رایگان، از دکمهٔ شناور پایین صفحه (💬) استفاده کنید.</p>
+                    <div class="contact-hint">
+                        <span class="pulse-dot"></span>
+                        <span>منتظر پیام شما هستم</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer data-shape="wave">
+        <div class="container">
+            <p>© ۱۴۰۳ آکادمی شخصی یوسف | طراحی شده با ❤️</p>
+        </div>
+    </footer>
+
+<script>
+(() => {
+    'use strict';
+
+    const CONFIG = {
+        TARGET_COUNT: 10000,         // افزایش تعداد ذرات برای پر کردن اشکال بزرگتر
+        MAX_DPR: 2,
+        MIN_SIZE: 0.6,
+        MAX_SIZE: 2.2,
+        MORPH_SPEED: 0.012,          // سرعت انتقال بسیار ملایم (روان و آهسته)
+        DAMPING: 0.91,               // اصطکاک بالا برای توقف نرم بدون پرش
+        MOUSE_RADIUS: 130,
+        MOUSE_FORCE: 2.0,
+        WAVE_AMPLITUDE: 2.0,
+        WAVE_SPEED: 0.0015,
+        RIPPLE_RADIUS: 200,          
+        RIPPLE_FORCE: 0.5,           // نیروی کلیک بسیار ضعیف (رفع باگ پخش شدن)
+        RIPPLE_LIFE: 400,            // عمر کوتاه اثر کلیک
+        ORBIT_RADIUS: 15,            
+        ORBIT_SPEED: 0.0003,         
+        PULSE_AMPLITUDE: 0.04,
+        PULSE_SPEED: 0.001,
+        REDUCED_MOTION: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    };
+
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const TAU = Math.PI * 2;
+
+    const PARTICLE_COLORS = [
+        '#a29bfe', '#00cec9', '#fdcb6e', '#e17055',
+        '#6c5ce7', '#74b9ff', '#fd79a8', '#55efc4', '#ffeaa7',
+    ];
+
+    const SHAPE_TINT = {
+        robot:    { h: 250, s: 60 },
+        camera:   { h: 190, s: 55 },
+        frame:    { h: 45,  s: 70 },
+        smiley:   { h: 340, s: 65 },
+        bulb:     { h: 50,  s: 75 },
+        chart:    { h: 160, s: 60 },
+        document: { h: 215, s: 45 },
+        brain:    { h: 280, s: 55 },
+        notebook: { h: 30,  s: 60 },
+        heart:    { h: 350, s: 70 },
+        circle:   { h: 260, s: 50 },
+        wave:     { h: 200, s: 60 },
+        scatter:  { h: 230, s: 50 },
+    };
+
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+
+    let width = 0, height = 0, dpr = 1;
+    let particles = [];
+    let currentShapeName = null;
+    let targetPositions = null;
+    let timeMs = 0;
+    let mouseX = null, mouseY = null;
+    let mousePrevX = null, mousePrevY = null;
+    let running = true;
+    let lastTimestamp = 0;
+
+    const ripples = [];
+    let currentTint = { h: 230, s: 50 };
+    let targetTint = { h: 230, s: 50 };
+
+    let activeInstances = [];
+    const shapeCache = new Map();
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, CONFIG.MAX_DPR);
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(CONFIG.TARGET_COUNT, Math.floor((width * height) / 200));
+
+        if (particles.length !== count) {
+            rebuildParticles(count);
+        } else {
+            for (const p of particles) {
+                p.x = Math.min(p.x, width);
+                p.y = Math.min(p.y, height);
+                p.targetX = p.x;
+                p.targetY = p.y;
+            }
+        }
+
+        shapeCache.clear();
+        currentShapeName = null;
+        lastActiveName = '';
+
+        checkScroll(true);
+    }
+
+    function rebuildParticles(count) {
+        particles = new Array(count);
+        for (let i = 0; i < count; i++) {
+            particles[i] = {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: 0,
+                vy: 0,
+                targetX: 0,
+                targetY: 0,
+                baseSize: rand(CONFIG.MIN_SIZE, CONFIG.MAX_SIZE),
+                size: 0,
+                opacity: rand(0.4, 1),
+                phase: Math.random() * TAU,
+                speed: rand(0.8, 1.2),
+                color: PARTICLE_COLORS[(Math.random() * PARTICLE_COLORS.length) | 0],
+                h: rand(0, 360),
+                s: rand(40, 80),
+                instance: -1,
+                baseTargetX: 0,
+                baseTargetY: 0,
+            };
+            particles[i].size = particles[i].baseSize;
+        }
+        targetPositions = new Float32Array(count * 2);
+    }
+
+    function getScatterPoints(count) {
+        const pts = new Array(count);
+        for (let i = 0; i < count; i++) {
+            pts[i] = { x: Math.random() * width, y: Math.random() * height };
+        }
+        return pts;
+    }
+
+    function getShapeCenter() {
+        return { x: width / 2, y: height / 2 };
+    }
+
+    // ---------- Shape generators (افزایش به 4000 نقطه برای پرتر شدن) ----------
+    function genRobot(cx, cy, S) {
+        const pts = [];
+        const headR = S * 0.13;
+        const bodyW = S * 0.22;
+        const bodyH = S * 0.18;
+        const headY = cy - S * 0.18;
+        const bodyY = cy + S * 0.06;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.25) {
+                const a = Math.random() * TAU;
+                const rad = headR * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: headY + Math.sin(a) * rad });
+            } else if (r < 0.35) {
+                const a = Math.random() * TAU;
+                const rad = headR * 0.2 * Math.sqrt(Math.random());
+                pts.push({ x: cx - headR * 0.35 + Math.cos(a) * rad, y: headY - headR * 0.1 + Math.sin(a) * rad });
+            } else if (r < 0.45) {
+                const a = Math.random() * TAU;
+                const rad = headR * 0.2 * Math.sqrt(Math.random());
+                pts.push({ x: cx + headR * 0.35 + Math.cos(a) * rad, y: headY - headR * 0.1 + Math.sin(a) * rad });
+            } else if (r < 0.52) {
+                const t = Math.random();
+                pts.push({ x: cx - headR * 0.4 + t * headR * 0.8, y: headY + headR * 0.4 + rand(-1, 1) });
+            } else if (r < 0.58) {
+                const t = Math.random();
+                pts.push({ x: cx + rand(-S * 0.005, S * 0.005), y: headY - headR - t * S * 0.1 });
+            } else if (r < 0.64) {
+                const a = Math.random() * TAU;
+                const rad = S * 0.02 * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: headY - headR - S * 0.1 + Math.sin(a) * rad });
+            } else if (r < 0.80) {
+                const a = Math.random() * TAU;
+                const rad = Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * bodyW * 0.6 * rad, y: bodyY + Math.sin(a) * bodyH * 0.7 * rad });
+            } else if (r < 0.90) {
+                const t = Math.random();
+                const shoulderX = cx - bodyW * 0.6;
+                const shoulderY = bodyY - bodyH * 0.2;
+                const angle = 0.3 + t * 1.2;
+                pts.push({ x: shoulderX - Math.sin(angle) * S * 0.12 * t, y: shoulderY + Math.cos(angle) * S * 0.12 * t });
+            } else {
+                const t = Math.random();
+                const shoulderX = cx + bodyW * 0.6;
+                const shoulderY = bodyY - bodyH * 0.2;
+                const angle = 0.3 + t * 1.2;
+                pts.push({ x: shoulderX + Math.sin(angle) * S * 0.12 * t, y: shoulderY + Math.cos(angle) * S * 0.12 * t });
+            }
+        }
+        return pts;
+    }
+
+    function genRobotAlt(cx, cy, S) {
+        const pts = [];
+        const headR = S * 0.11;
+        const headY = cy - S * 0.18;
+        const bodyW = S * 0.16;
+        const bodyH = S * 0.20;
+        const bodyY = cy + S * 0.08;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.35) {
+                const a = Math.random() * TAU;
+                const rad = headR * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: headY + Math.sin(a) * rad });
+            } else if (r < 0.55) {
+                const a = Math.random() * TAU;
+                const rad = Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * bodyW * rad, y: bodyY + Math.sin(a) * bodyH * rad });
+            } else if (r < 0.75) {
+                const t = Math.random();
+                pts.push({ x: cx - bodyW * 0.5 - S * 0.05, y: bodyY - S * 0.02 + t * S * 0.18 });
+            } else if (r < 0.95) {
+                const t = Math.random();
+                pts.push({ x: cx + bodyW * 0.5 + S * 0.05, y: bodyY - S * 0.02 + t * S * 0.18 });
+            } else {
+                const t = Math.random();
+                pts.push({ x: cx - S * 0.06 + t * S * 0.12, y: bodyY + bodyH + t * S * 0.04 });
+            }
+        }
+        return pts;
+    }
+
+    function genRobotArm(cx, cy, S) {
+        const pts = [];
+        const baseR = S * 0.06;
+        const baseY = cy + S * 0.16;
+        const jointX = cx + S * 0.10;
+        const jointY = cy - S * 0.02;
+        const tipX = cx - S * 0.06;
+        const tipY = cy - S * 0.20;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.30) {
+                const a = Math.random() * TAU;
+                const rad = baseR * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: baseY + Math.sin(a) * rad });
+            } else if (r < 0.55) {
+                const t = Math.random();
+                pts.push({ x: cx + (jointX - cx) * t + rand(-2, 2), y: baseY + (jointY - baseY) * t + rand(-2, 2) });
+            } else if (r < 0.80) {
+                const t = Math.random();
+                pts.push({ x: jointX + (tipX - jointX) * t + rand(-2, 2), y: jointY + (tipY - jointY) * t + rand(-2, 2) });
+            } else {
+                const a = Math.random() * TAU;
+                const rad = S * 0.03 * Math.sqrt(Math.random());
+                pts.push({ x: tipX + Math.cos(a) * rad, y: tipY + Math.sin(a) * rad });
+            }
+        }
+        return pts;
+    }
+
+    function genCamera(cx, cy, S) {
+        const pts = [];
+        const bodyW = S * 0.28, bodyH = S * 0.18, lensR = S * 0.07;
+        const bodyY = cy + S * 0.02;
+        const leftX = cx - bodyW / 2;
+        const topY = bodyY - bodyH / 2;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.40) {
+                const edge = Math.floor(Math.random() * 4);
+                const t = Math.random();
+                if (edge === 0) pts.push({ x: leftX + t * bodyW, y: topY });
+                else if (edge === 1) pts.push({ x: leftX + t * bodyW, y: topY + bodyH });
+                else if (edge === 2) pts.push({ x: leftX, y: topY + t * bodyH });
+                else pts.push({ x: leftX + bodyW, y: topY + t * bodyH });
+            } else if (r < 0.65) {
+                const a = Math.random() * TAU;
+                const rad = lensR * Math.sqrt(Math.random());
+                pts.push({ x: cx - bodyW * 0.1 + Math.cos(a) * rad, y: bodyY + Math.sin(a) * rad });
+            } else if (r < 0.75) {
+                const a = Math.random() * TAU;
+                const edge = 0.9 + Math.random() * 0.1;
+                pts.push({ x: cx - bodyW * 0.1 + Math.cos(a) * lensR * edge, y: bodyY + Math.sin(a) * lensR * edge });
+            } else if (r < 0.85) {
+                const t = Math.random();
+                pts.push({ x: cx + bodyW * 0.25 + t * bodyW * 0.15, y: topY - S * 0.05 - rand(0, S * 0.04) });
+            } else if (r < 0.92) {
+                const a = Math.random() * TAU;
+                const rad = S * 0.025 * Math.sqrt(Math.random());
+                pts.push({ x: leftX - S * 0.02 + Math.cos(a) * rad, y: topY + S * 0.04 + Math.sin(a) * rad });
+            } else {
+                const a = Math.random() * TAU;
+                const rad = S * 0.015 * Math.sqrt(Math.random());
+                pts.push({ x: leftX + bodyW * 0.15 + Math.cos(a) * rad, y: topY - S * 0.02 + Math.sin(a) * rad });
+            }
+        }
+        return pts;
+    }
+
+    function genCameraAlt(cx, cy, S) {
+        const pts = [];
+        const camW = S * 0.20, camH = S * 0.12;
+        const camY = cy - S * 0.05;
+        const leftX = cx - camW / 2;
+        const topY = camY - camH / 2;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.45) {
+                const edge = Math.floor(Math.random() * 4);
+                const t = Math.random();
+                if (edge === 0) pts.push({ x: leftX + t * camW, y: topY });
+                else if (edge === 1) pts.push({ x: leftX + t * camW, y: topY + camH });
+                else if (edge === 2) pts.push({ x: leftX, y: topY + t * camH });
+                else pts.push({ x: leftX + camW, y: topY + t * camH });
+            } else if (r < 0.60) {
+                const a = Math.random() * TAU;
+                const rad = S * 0.05 * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: camY + Math.sin(a) * rad });
+            } else if (r < 0.85) {
+                const t = Math.random();
+                pts.push({ x: cx + rand(-2, 2), y: camY + camH / 2 + t * S * 0.20 });
+            } else {
+                const t = Math.random();
+                const side = Math.random() < 0.5 ? -1 : 1;
+                pts.push({ x: cx + side * (S * 0.05 + t * S * 0.10), y: camY + camH / 2 + S * 0.20 + rand(-2, 2) });
+            }
+        }
+        return pts;
+    }
+
+    function genLens(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.16;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.6) {
+                const a = Math.random() * TAU;
+                const edge = 0.95 + Math.random() * 0.05;
+                pts.push({ x: cx + Math.cos(a) * R * edge, y: cy + Math.sin(a) * R * edge });
+            } else if (r < 0.85) {
+                const a = Math.random() * TAU;
+                const rad = R * 0.7 * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+            } else {
+                const a = Math.random() * TAU;
+                const rad = R * 0.2 * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+            }
+        }
+        return pts;
+    }
+
+    function genFrame(cx, cy, S) {
+        const pts = [];
+        const W = S * 0.32, H = S * 0.24, thickness = S * 0.04;
+        const leftX = cx - W / 2, rightX = cx + W / 2;
+        const topY = cy - H / 2, botY = cy + H / 2;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.70) {
+                const edge = Math.floor(Math.random() * 4);
+                const t = Math.random();
+                const offset = rand(-thickness / 2, thickness / 2);
+                if (edge === 0) pts.push({ x: leftX + t * W, y: topY + offset });
+                else if (edge === 1) pts.push({ x: leftX + t * W, y: botY + offset });
+                else if (edge === 2) pts.push({ x: leftX + offset, y: topY + t * H });
+                else pts.push({ x: rightX + offset, y: topY + t * H });
+            } else if (r < 0.85) {
+                const corner = Math.floor(Math.random() * 4);
+                const offsetX = rand(-thickness, thickness);
+                const offsetY = rand(-thickness, thickness);
+                if (corner === 0) pts.push({ x: leftX + offsetX, y: topY + offsetY });
+                else if (corner === 1) pts.push({ x: rightX + offsetX, y: topY + offsetY });
+                else if (corner === 2) pts.push({ x: leftX + offsetX, y: botY + offsetY });
+                else pts.push({ x: rightX + offsetX, y: botY + offsetY });
+            } else {
+                const t = Math.random();
+                pts.push({ x: cx + rand(-S*0.02, S*0.02), y: botY + t * S * 0.06 });
+            }
+        }
+        return pts;
+    }
+
+    function genFrameHeart(cx, cy, S) {
+        const pts = [];
+        const W = S * 0.26, H = S * 0.30;
+        const leftX = cx - W / 2, rightX = cx + W / 2;
+        const topY = cy - H / 2, botY = cy + H / 2;
+        const scale = S * 0.008;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.55) {
+                const edge = Math.floor(Math.random() * 4);
+                const t = Math.random();
+                if (edge === 0) pts.push({ x: leftX + t * W, y: topY + rand(-1, 1) });
+                else if (edge === 1) pts.push({ x: leftX + t * W, y: botY + rand(-1, 1) });
+                else if (edge === 2) pts.push({ x: leftX + rand(-1, 1), y: topY + t * H });
+                else pts.push({ x: rightX + rand(-1, 1), y: topY + t * H });
+            } else {
+                const t = Math.random() * TAU;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                const fill = Math.sqrt(Math.random());
+                pts.push({ x: cx + x * scale * fill, y: cy + y * scale * fill });
+            }
+        }
+        return pts;
+    }
+
+    function genFrameSmall(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.12;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.6) {
+                const a = Math.random() * TAU;
+                const rad = R * (0.9 + Math.random() * 0.1);
+                pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+            } else if (r < 0.85) {
+                const t = Math.random();
+                pts.push({ x: cx + rand(-2, 2), y: cy + R * 0.8 + t * S * 0.06 });
+            } else {
+                const t = Math.random() * TAU;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                const fill = Math.sqrt(Math.random()) * 0.5;
+                pts.push({ x: cx + x * S * 0.005 * fill, y: cy + y * S * 0.005 * fill });
+            }
+        }
+        return pts;
+    }
+
+    function genSmiley(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.22;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.60) {
+                const a = Math.random() * TAU;
+                const edge = 0.95 + Math.random() * 0.05;
+                pts.push({ x: cx + Math.cos(a) * R * edge, y: cy + Math.sin(a) * R * edge });
+            } else if (r < 0.73) {
+                const a = Math.random() * TAU;
+                const rad = R * 0.12 * Math.sqrt(Math.random());
+                pts.push({ x: cx - R * 0.35 + Math.cos(a) * rad, y: cy - R * 0.25 + Math.sin(a) * rad });
+            } else if (r < 0.86) {
+                const a = Math.random() * TAU;
+                const rad = R * 0.12 * Math.sqrt(Math.random());
+                pts.push({ x: cx + R * 0.35 + Math.cos(a) * rad, y: cy - R * 0.25 + Math.sin(a) * rad });
+            } else {
+                const t = (Math.random() - 0.5) * 2;
+                const smileX = cx + t * R * 0.6;
+                const smileY = cy + R * 0.2 + (1 - t * t) * R * 0.4;
+                pts.push({ x: smileX + rand(-2, 2), y: smileY + rand(-2, 2) });
+            }
+        }
+        return pts;
+    }
+
+    function genHeartSmall(cx, cy, S) {
+        const pts = [];
+        const scale = S * 0.010;
+        for (let i = 0; i < 4000; i++) {
+            const t = Math.random() * TAU;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+            const fill = Math.sqrt(Math.random());
+            pts.push({ x: cx + x * scale * fill, y: cy + y * scale * fill });
+        }
+        return pts;
+    }
+
+    function genStar(cx, cy, S) {
+        const pts = [];
+        const outer = S * 0.20, inner = S * 0.09;
+        for (let i = 0; i < 4000; i++) {
+            const t = Math.random() * TAU;
+            const spikes = 5;
+            const angle = t;
+            const factor = (Math.sin(angle * spikes) * 0.5 + 0.5);
+            const rad = inner + (outer - inner) * factor;
+            pts.push({ x: cx + Math.cos(angle) * rad, y: cy + Math.sin(angle) * rad });
+        }
+        return pts;
+    }
+
+    function genBulb(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.20;
+        const baseY = cy + R * 0.9;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.55) {
+                const a = Math.random() * TAU;
+                const edge = 0.95 + Math.random() * 0.05;
+                const yMul = a > Math.PI ? 1.2 : 1.0;
+                pts.push({ x: cx + Math.cos(a) * R * edge, y: cy + Math.sin(a) * R * yMul * edge });
+            } else if (r < 0.70) {
+                const t = Math.random();
+                pts.push({ x: cx - R * 0.4 + t * R * 0.8, y: baseY });
+            } else if (r < 0.85) {
+                const t = Math.random();
+                pts.push({ x: cx - R * 0.35 + t * R * 0.7, y: baseY + S * 0.03 });
+            } else {
+                const a = Math.random() * TAU;
+                const rad = R * 0.12 * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: baseY + S * 0.06 + Math.sin(a) * rad });
+            }
+        }
+        return pts;
+    }
+
+    function genBulbRays(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.14;
+        const rayCount = 8;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.45) {
+                const a = Math.random() * TAU;
+                const rad = R * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+            } else {
+                const rayIdx = Math.floor(Math.random() * rayCount);
+                const baseAngle = (rayIdx / rayCount) * TAU;
+                const rayLen = R * (1.4 + Math.random() * 0.8);
+                pts.push({ x: cx + Math.cos(baseAngle) * rayLen, y: cy + Math.sin(baseAngle) * rayLen });
+            }
+        }
+        return pts;
+    }
+
+    function genSpark(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.18;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.5) {
+                const a = Math.random() * TAU;
+                const rad = R * 0.3 * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+            } else {
+                const arm = Math.floor(Math.random() * 4);
+                const baseAngle = (arm / 4) * TAU + Math.PI / 4;
+                const t = Math.random();
+                const rad = R * 0.3 + t * R * 0.9;
+                const spread = (1 - t) * 2;
+                pts.push({ x: cx + Math.cos(baseAngle) * rad + rand(-spread, spread),
+                           y: cy + Math.sin(baseAngle) * rad + rand(-spread, spread) });
+            }
+        }
+        return pts;
+    }
+
+    function genChart(cx, cy, S) {
+        const pts = [];
+        const boxW = S * 0.35, boxH = S * 0.25;
+        const leftX = cx - boxW / 2, topY = cy - boxH / 2, botY = cy + boxH / 2;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.25) {
+                const edge = Math.floor(Math.random() * 4);
+                const t = Math.random();
+                if (edge === 0) pts.push({ x: leftX + t * boxW, y: topY });
+                else if (edge === 1) pts.push({ x: leftX + t * boxW, y: botY });
+                else if (edge === 2) pts.push({ x: leftX, y: topY + t * boxH });
+                else pts.push({ x: leftX + boxW, y: topY + t * boxH });
+            } else if (r < 0.40) {
+                const t = Math.random();
+                pts.push({ x: leftX + boxW * 0.1 + t * boxW * 0.8, y: botY - boxH * 0.15 });
+            } else if (r < 0.55) {
+                const t = Math.random();
+                pts.push({ x: leftX + boxW * 0.2, y: botY - boxH * 0.15 - t * boxH * 0.4 });
+            } else if (r < 0.70) {
+                const t = Math.random();
+                pts.push({ x: leftX + boxW * 0.4, y: botY - boxH * 0.15 - t * boxH * 0.6 });
+            } else if (r < 0.85) {
+                const t = Math.random();
+                pts.push({ x: leftX + boxW * 0.6, y: botY - boxH * 0.15 - t * boxH * 0.3 });
+            } else {
+                const t = Math.random();
+                pts.push({ x: leftX + boxW * 0.8, y: botY - boxH * 0.15 - t * boxH * 0.8 });
+            }
+        }
+        return pts;
+    }
+
+    function genPieChart(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.16;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.5) {
+                const a = Math.random() * TAU;
+                const edge = 0.95 + Math.random() * 0.05;
+                pts.push({ x: cx + Math.cos(a) * R * edge, y: cy + Math.sin(a) * R * edge });
+            } else {
+                const a = Math.random() * TAU;
+                const rad = R * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+            }
+        }
+        return pts;
+    }
+
+    function genLineChart(cx, cy, S) {
+        const pts = [];
+        const W = S * 0.32, H = S * 0.20;
+        const leftX = cx - W / 2, botY = cy + H / 2;
+        const points = [
+            { x: leftX + W * 0.1, y: botY - H * 0.2 },
+            { x: leftX + W * 0.3, y: botY - H * 0.6 },
+            { x: leftX + W * 0.5, y: botY - H * 0.4 },
+            { x: leftX + W * 0.7, y: botY - H * 0.8 },
+            { x: leftX + W * 0.9, y: botY - H * 0.5 },
+        ];
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.3) {
+                const t = Math.random();
+                pts.push({ x: leftX, y: botY - t * H });
+            } else if (r < 0.4) {
+                const t = Math.random();
+                pts.push({ x: leftX + t * W, y: botY });
+            } else {
+                const seg = Math.floor(Math.random() * (points.length - 1));
+                const t = Math.random();
+                const p1 = points[seg], p2 = points[seg + 1];
+                pts.push({ x: p1.x + (p2.x - p1.x) * t + rand(-2, 2),
+                           y: p1.y + (p2.y - p1.y) * t + rand(-2, 2) });
+            }
+        }
+        return pts;
+    }
+
+    function genDocument(cx, cy, S) {
+        const pts = [];
+        const W = S * 0.22, H = S * 0.32;
+        const leftX = cx - W / 2, topY = cy - H / 2;
+        const rightX = cx + W / 2, botY = cy + H / 2;
+        const fold = S * 0.06;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.30) {
+                const edge = Math.floor(Math.random() * 4);
+                const t = Math.random();
+                if (edge === 0) pts.push({ x: leftX + t * W, y: topY });
+                else if (edge === 1) pts.push({ x: leftX + t * W, y: botY });
+                else if (edge === 2) pts.push({ x: leftX, y: topY + t * H });
+                else pts.push({ x: rightX, y: topY + t * H });
+            } else if (r < 0.40) {
+                const t = Math.random();
+                pts.push({ x: rightX - fold + t * fold, y: topY + t * fold });
+            } else if (r < 0.85) {
+                const lineCount = 6;
+                const lineIdx = Math.floor(Math.random() * lineCount);
+                const lineY = topY + fold + (H - fold) * ((lineIdx + 0.8) / (lineCount + 0.8));
+                const lineW = W * (0.4 + Math.random() * 0.5);
+                pts.push({ x: leftX + W * 0.15 + Math.random() * lineW, y: lineY + rand(-1, 1) });
+            } else {
+                const a = Math.random() * TAU;
+                const rad = S * 0.04 * Math.sqrt(Math.random());
+                pts.push({ x: cx + Math.cos(a) * rad, y: botY - S * 0.04 + Math.sin(a) * rad });
+            }
+        }
+        return pts;
+    }
+
+    function genPdfBadge(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.15;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.55) {
+                const a = Math.random() * TAU;
+                const rad = R * (0.92 + Math.random() * 0.08);
+                pts.push({ x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad });
+            } else if (r < 0.85) {
+                const t = Math.random();
+                pts.push({ x: cx - R * 0.5 + t * R * 1.0, y: cy + rand(-2, 2) });
+            } else {
+                const t = Math.random();
+                pts.push({ x: cx - R * 0.5 + t * R * 1.0, y: cy + R * 0.4 + rand(-2, 2) });
+            }
+        }
+        return pts;
+    }
+
+    function genArrow(cx, cy, S) {
+        const pts = [];
+        const len = S * 0.30, thick = S * 0.04;
+        const headSize = S * 0.10;
+        const leftX = cx - len / 2;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.55) {
+                const t = Math.random();
+                pts.push({ x: leftX + t * (len - headSize), y: cy + rand(-thick / 2, thick / 2) });
+            } else {
+                const t = Math.random();
+                const edge = Math.random() < 0.5 ? -1 : 1;
+                pts.push({ x: leftX + len - headSize + t * headSize,
+                           y: cy + edge * t * headSize * 0.7 + rand(-1, 1) });
+            }
+        }
+        return pts;
+    }
+
+    function genBrain(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.22;
+        function noise(x, y) {
+            return Math.sin(x * 0.05) * Math.cos(y * 0.05) *
+                   Math.sin(x * 0.1 + y * 0.1) * Math.cos(x * 0.02 - y * 0.03);
+        }
+        let attempts = 0, generated = 0;
+        while (generated < 4000 && attempts < 40000) {
+            attempts++;
+            const a = Math.random() * TAU;
+            const r = Math.sqrt(Math.random());
+            let x = Math.cos(a) * r, y = Math.sin(a) * r;
+            x *= R; y *= R * 1.1;
+            const n = noise(x, y) * R * 0.25;
+            x += (x / R) * n;
+            y += (y / (R * 1.1)) * n;
+            if (Math.abs(x) < R * 0.08) continue;
+            if (y > R * 0.5) x *= 0.8;
+            if ((x * x) / (R * R) + (y * y) / (R * 1.1 * R * 1.1) > 1.1) continue;
+            pts.push({ x: cx + x, y: cy + y });
+            generated++;
+        }
+        while (generated < 4000) {
+            pts.push({ x: cx + rand(-R, R), y: cy + rand(-R, R) });
+            generated++;
+        }
+        return pts;
+    }
+
+    function genBrainSplit(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.18;
+        for (let i = 0; i < 4000; i++) {
+            const side = Math.random() < 0.5 ? -1 : 1;
+            const a = Math.random() * Math.PI - Math.PI / 2;
+            const r = Math.sqrt(Math.random());
+            const x = side * Math.abs(Math.cos(a)) * r * R;
+            const y = Math.sin(a) * r * R * 1.1;
+            pts.push({ x: cx + x, y: cy + y });
+        }
+        return pts;
+    }
+
+    function genIdea(cx, cy, S) {
+        const pts = [];
+        const R = S * 0.13;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.6) {
+                const a = Math.random() * TAU;
+                const rad = R * (0.9 + Math.random() * 0.1);
+                pts.push({ x: cx + Math.cos(a) * rad, y: cy - S * 0.04 + Math.sin(a) * rad });
+            } else if (r < 0.8) {
+                const t = Math.random();
+                pts.push({ x: cx - R * 0.4 + t * R * 0.8, y: cy + S * 0.12 });
+            } else {
+                const t = Math.random();
+                pts.push({ x: cx - R * 0.4 + t * R * 0.8, y: cy + S * 0.16 });
+            }
+        }
+        return pts;
+    }
+
+    function genNotebook(cx, cy, S) {
+        const pts = [];
+        const W = S * 0.35, H = S * 0.26;
+        const leftX = cx - W / 2, rightX = cx + W / 2;
+        const topY = cy - H / 2, botY = cy + H / 2;
+        const spineW = S * 0.02;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.25) {
+                const t = Math.random();
+                pts.push({ x: leftX + t * W, y: topY });
+            } else if (r < 0.45) {
+                const t = Math.random();
+                pts.push({ x: leftX + t * W, y: botY });
+            } else if (r < 0.55) {
+                const t = Math.random();
+                pts.push({ x: leftX, y: topY + t * H });
+            } else if (r < 0.65) {
+                const t = Math.random();
+                pts.push({ x: rightX, y: topY + t * H });
+            } else if (r < 0.72) {
+                const t = Math.random();
+                const x = cx + rand(-spineW / 2, spineW / 2);
+                pts.push({ x, y: topY + t * H });
+            } else if (r < 0.85) {
+                const ringCount = 5;
+                const ringIdx = Math.floor(Math.random() * ringCount);
+                const ringY = topY + H * 0.15 + (H * 0.7 / ringCount) * ringIdx;
+                const side = Math.random() < 0.5 ? -1 : 1;
+                pts.push({ x: cx + side * spineW * 0.5 + rand(-2, 2), y: ringY + rand(-3, 3) });
+            } else {
+                const lineCount = 4;
+                const lineIdx = Math.floor(Math.random() * lineCount);
+                const lineY = topY + H * 0.25 + (H * 0.6 / lineCount) * lineIdx;
+                const side = Math.random() < 0.5 ? -1 : 1;
+                const startX = side < 0 ? leftX + W * 0.1 : cx + spineW;
+                const endX = side < 0 ? cx - spineW : rightX - W * 0.1;
+                pts.push({ x: startX + Math.random() * (endX - startX), y: lineY + rand(-1, 1) });
+            }
+        }
+        return pts;
+    }
+
+    function genBookOpen(cx, cy, S) {
+        const pts = [];
+        const W = S * 0.18, H = S * 0.22;
+        for (let i = 0; i < 4000; i++) {
+            const side = Math.random() < 0.5 ? -1 : 1;
+            const r = Math.random();
+            if (r < 0.4) {
+                const t = Math.random();
+                pts.push({ x: cx + side * (W / 2) * t, y: cy - H / 2 });
+            } else if (r < 0.7) {
+                const t = Math.random();
+                pts.push({ x: cx + side * W / 2, y: cy - H / 2 + t * H });
+            } else {
+                const lineCount = 4;
+                const lineIdx = Math.floor(Math.random() * lineCount);
+                const lineY = cy - H / 2 + H * (0.3 + 0.15 * lineIdx);
+                pts.push({ x: cx + side * rand(W * 0.1, W * 0.45), y: lineY + rand(-1, 1) });
+            }
+        }
+        return pts;
+    }
+
+    function genPencil(cx, cy, S) {
+        const pts = [];
+        const len = S * 0.28, thick = S * 0.06;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.7) {
+                const t = Math.random();
+                pts.push({ x: cx + rand(-thick / 2, thick / 2), y: cy - len / 2 + t * len });
+            } else if (r < 0.9) {
+                const t = Math.random();
+                const w = thick * (1 - t);
+                pts.push({ x: cx + rand(-w / 2, w / 2), y: cy + len / 2 + t * S * 0.06 });
+            } else {
+                const t = Math.random();
+                pts.push({ x: cx + rand(-thick / 2, thick / 2), y: cy - len / 2 - t * S * 0.04 });
+            }
+        }
+        return pts;
+    }
+
+    function genHeart(cx, cy, S) {
+        const pts = [];
+        const scale = S * 0.016;
+        for (let i = 0; i < 4000; i++) {
+            const t = Math.random() * TAU;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+            const fill = Math.sqrt(Math.random());
+            pts.push({ x: cx + x * scale * fill, y: cy + y * scale * fill });
+        }
+        return pts;
+    }
+
+    function genHeartBroken(cx, cy, S) {
+        const pts = [];
+        const scale = S * 0.014;
+        for (let i = 0; i < 4000; i++) {
+            const t = Math.random() * TAU;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+            const fill = Math.sqrt(Math.random());
+            if (Math.abs(x) < 2 && Math.random() < 0.7) continue;
+            pts.push({ x: cx + x * scale * fill, y: cy + y * scale * fill });
+        }
+        while (pts.length < 4000) {
+            const t = Math.random() * TAU;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+            pts.push({ x: cx + x * scale, y: cy + y * scale });
+        }
+        return pts;
+    }
+
+    function genHeartPulse(cx, cy, S) {
+        const pts = [];
+        const scale = S * 0.012;
+        for (let i = 0; i < 4000; i++) {
+            const r = Math.random();
+            if (r < 0.5) {
+                const t = Math.random() * TAU;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                const fill = Math.sqrt(Math.random());
+                pts.push({ x: cx + x * scale * fill, y: cy + y * scale * fill });
+            } else {
+                const t = Math.random() * TAU;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                pts.push({ x: cx + x * scale * 1.3, y: cy + y * scale * 1.3 });
+            }
+        }
+        return pts;
+    }
+
+    const SHAPE_VARIANTS = {
+        robot:    [genRobot, genRobotAlt, genRobotArm],
+        camera:   [genCamera, genCameraAlt, genLens],
+        frame:    [genFrame, genFrameHeart, genFrameSmall],
+        smiley:   [genSmiley, genHeartSmall, genStar],
+        bulb:     [genBulb, genBulbRays, genSpark],
+        chart:    [genChart, genPieChart, genLineChart],
+        document: [genDocument, genPdfBadge, genArrow],
+        brain:    [genBrain, genBrainSplit, genIdea],
+        notebook: [genNotebook, genBookOpen, genPencil],
+        heart:    [genHeart, genHeartBroken, genHeartPulse],
+    };
+
+    function generateMultiShape(shapeName, totalCount) {
+        const variants = SHAPE_VARIANTS[shapeName];
+        if (!variants) return getScatterPoints(totalCount);
+
+        const cacheKey = shapeName + '_' + width + '_' + height + '_' + totalCount;
+        if (shapeCache.has(cacheKey)) {
+            return shapeCache.get(cacheKey);
+        }
+
+        const minDim = Math.min(width, height);
+        const instanceCount = 3;
+        const instances = [];
+
+        // انتخاب مکان تصادفی برای هر شکل با جلوگیری از همپوشانی
+        for (let k = 0; k < instanceCount; k++) {
+            const scale = rand(minDim * 0.45, minDim * 0.65); // سایز بسیار بزرگ
+            const radius = scale * 0.5;
+
+            let placed = false;
+            for (let attempt = 0; attempt < 80 && !placed; attempt++) {
+                const margin = radius + 20;
+                let cx = rand(margin, width - margin);
+                let cy = rand(margin, height - margin);
+
+                let overlaps = false;
+                for (const inst of instances) {
+                    const dx = cx - inst.cx;
+                    const dy = cy - inst.cy;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const minDist = (radius + inst.radius) * 1.05;
+                    if (dist < minDist) { overlaps = true; break; }
+                }
+
+                if (!overlaps) {
+                    instances.push({
+                        cx, cy, scale, radius,
+                        phase: rand(0, TAU),
+                        orbitDirX: Math.random() < 0.5 ? -1 : 1,
+                        orbitDirY: Math.random() < 0.5 ? -1 : 1,
+                        orbitSpeed: rand(0.7, 1.3),
+                        pulsePhase: rand(0, TAU),
+                    });
+                    placed = true;
+                }
+            }
+
+            if (!placed) {
+                const scale = minDim * 0.45;
+                const radius = scale * 0.5;
+                const cx = rand(radius + 20, width - radius - 20);
+                const cy = rand(radius + 20, height - radius - 20);
+                instances.push({
+                    cx, cy, scale, radius,
+                    phase: rand(0, TAU),
+                    orbitDirX: Math.random() < 0.5 ? -1 : 1,
+                    orbitDirY: Math.random() < 0.5 ? -1 : 1,
+                    orbitSpeed: rand(0.7, 1.3),
+                    pulsePhase: rand(0, TAU),
+                });
+            }
+        }
+
+        const base = Math.floor(totalCount / instanceCount);
+        const remainder = totalCount - base * instanceCount;
+        const counts = new Array(instanceCount).fill(base);
+        for (let i = 0; i < remainder; i++) counts[i]++;
+
+        const allPts = [];
+        const particleInstanceMap = new Array(totalCount).fill(-1);
+
+        let idx = 0;
+        for (let k = 0; k < instances.length; k++) {
+            const inst = instances[k];
+            const gen = variants[k % variants.length];
+            const pts = gen(inst.cx, inst.cy, inst.scale);
+            const n = counts[k];
+            for (let i = 0; i < n; i++) {
+                const p = pts[Math.floor(Math.random() * pts.length)];
+                allPts.push({ x: p.x, y: p.y });
+                particleInstanceMap[idx] = k;
+                idx++;
+            }
+        }
+
+        const result = { points: allPts, instances, particleInstanceMap };
+        shapeCache.set(cacheKey, result);
+        return result;
+    }
+
+    function assignSorted(pointsOrObj) {
+        let points, instanceMap;
+        if (Array.isArray(pointsOrObj)) {
+            points = pointsOrObj;
+            instanceMap = null;
+        } else {
+            points = pointsOrObj.points;
+            instanceMap = pointsOrObj.particleInstanceMap;
+        }
+
+        const validPoints = (Array.isArray(points) ? points : []).filter(
+            p => p && Number.isFinite(p.x) && Number.isFinite(p.y)
+        );
+        if (!validPoints.length || !particles.length) return;
+
+        const { x: cx, y: cy } = getShapeCenter();
+        const count = particles.length;
+
+        const sortedIndices = validPoints.map((p, i) => i).sort((ia, ib) => {
+            const a = validPoints[ia], b = validPoints[ib];
+            const aa = Math.atan2(a.y - cy, a.x - cx);
+            const ab = Math.atan2(b.y - cy, b.x - cx);
+            if (aa !== ab) return aa - ab;
+            const da = (a.x - cx) ** 2 + (a.y - cy) ** 2;
+            const db = (b.x - cx) ** 2 + (b.y - cy) ** 2;
+            return da - db;
+        });
+
+        const targets = new Array(count);
+        for (let i = 0; i < count; i++) {
+            const srcIdx = sortedIndices[Math.min(sortedIndices.length - 1, Math.floor((i / count) * sortedIndices.length))];
+            const target = validPoints[srcIdx];
+            const instIdx = instanceMap ? instanceMap[srcIdx] : -1;
+            targets[i] = { x: target.x, y: target.y, inst: instIdx };
+        }
+
+        const indexed = particles.map((p, i) => ({ i, p }));
+        indexed.sort((A, B) => {
+            const aa = Math.atan2(A.p.y - cy, A.p.x - cx);
+            const ab = Math.atan2(B.p.y - cy, B.p.x - cx);
+            if (aa !== ab) return aa - ab;
+            const da = (A.p.x - cx) ** 2 + (A.p.y - cy) ** 2;
+            const db = (B.p.x - cx) ** 2 + (B.p.y - cy) ** 2;
+            return da - db;
+        });
+
+        for (let k = 0; k < count; k++) {
+            const p = indexed[k].p;
+            const target = targets[k];
+            p.baseTargetX = target.x;
+            p.baseTargetY = target.y;
+            p.targetX = target.x;
+            p.targetY = target.y;
+            p.instance = target.inst;
+            targetPositions[indexed[k].i * 2] = target.x;
+            targetPositions[indexed[k].i * 2 + 1] = target.y;
+        }
+    }
+
+    function updateTargetShape(shapeName) {
+        if (shapeName === currentShapeName) return;
+        currentShapeName = shapeName;
+
+        const count = particles.length;
+        let ptsObj;
+
+        if (shapeName === 'circle') {
+            ptsObj = getCirclePoints(count);
+            activeInstances = [];
+        } else if (shapeName === 'wave') {
+            ptsObj = getWavePoints(count);
+            activeInstances = [];
+        } else if (shapeName === 'scatter') {
+            ptsObj = getScatterPoints(count);
+            activeInstances = [];
+        } else if (SHAPE_VARIANTS[shapeName]) {
+            ptsObj = generateMultiShape(shapeName, count);
+            activeInstances = ptsObj.instances || [];
+        } else {
+            ptsObj = getScatterPoints(count);
+            activeInstances = [];
+        }
+
+        assignSorted(ptsObj);
+
+        const tint = SHAPE_TINT[shapeName] || SHAPE_TINT.scatter;
+        targetTint = tint;
+    }
+
+    function getCirclePoints(count) {
+        const pts = new Array(count);
+        const { x: cx, y: cy } = getShapeCenter();
+        const R = Math.min(width, height) * 0.22;
+        for (let i = 0; i < count; i++) {
+            const a = Math.random() * TAU;
+            const r = R * Math.sqrt(Math.random());
+            pts[i] = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+        }
+        return pts;
+    }
+
+    function getWavePoints(count) {
+        const pts = new Array(count);
+        const w = width * 0.6;
+        const amp = 20;
+        const cy = height * 0.85; // ثابت کردن موقعیت موج در پایین صفحه
+        const cx = width / 2;
+        for (let i = 0; i < count; i++) {
+            const t = Math.random();
+            const x = cx - w / 2 + t * w;
+            const y = cy + Math.sin(t * Math.PI * 6) * amp + rand(-3, 3);
+            pts[i] = { x, y };
+        }
+        return pts;
+    }
+
+    function addRipple(x, y) {
+        if (CONFIG.REDUCED_MOTION) return;
+        ripples.push({ x, y, startTime: performance.now(), life: CONFIG.RIPPLE_LIFE });
+    }
+
+    function animate(ts) {
+        if (!running) return;
+
+        if (lastTimestamp === 0) lastTimestamp = ts;
+        const dt = Math.min((ts - lastTimestamp) / 16.667, 3);
+        lastTimestamp = ts;
+        timeMs += dt * 16.667;
+
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, width, height);
+
+        const reduced = CONFIG.REDUCED_MOTION;
+        const waveAmp = reduced ? 0 : CONFIG.WAVE_AMPLITUDE;
+        const waveSpeed = CONFIG.WAVE_SPEED;
+        const morphSpeed = CONFIG.MORPH_SPEED * (reduced ? 0.5 : 1);
+        const damping = CONFIG.DAMPING;
+        const mouseR = CONFIG.MOUSE_RADIUS;
+        const mouseForce = CONFIG.MOUSE_FORCE;
+
+        if (targetTint) {
+            currentTint.h += (targetTint.h - currentTint.h) * 0.02 * dt;
+            currentTint.s += (targetTint.s - currentTint.s) * 0.02 * dt;
+        }
+
+        const tintHue = currentTint.h;
+        const tintSat = currentTint.s;
+
+        let mvelX = 0, mvelY = 0;
+        if (mouseX !== null && mousePrevX !== null) {
+            mvelX = (mouseX - mousePrevX);
+            mvelY = (mouseY - mousePrevY);
+        }
+        const mvelMag = Math.sqrt(mvelX * mvelX + mvelY * mvelY);
+        const velBoost = reduced ? 0 : Math.min(mvelMag * 0.05, 2.0);
+
+        const now = ts;
+        for (let ri = ripples.length - 1; ri >= 0; ri--) {
+            const rip = ripples[ri];
+            const age = now - rip.startTime;
+            if (age > rip.life) ripples.splice(ri, 1);
+        }
+
+        const instPositions = [];
+        if (!reduced && activeInstances.length) {
+            for (const inst of activeInstances) {
+                const ang = timeMs * CONFIG.ORBIT_SPEED * inst.orbitSpeed + inst.phase;
+                const ox = Math.cos(ang) * CONFIG.ORBIT_RADIUS * inst.orbitDirX;
+                const oy = Math.sin(ang) * CONFIG.ORBIT_RADIUS * inst.orbitDirY;
+                const pulse = 1 + Math.sin(timeMs * CONFIG.PULSE_SPEED + inst.pulsePhase) * CONFIG.PULSE_AMPLITUDE;
+                instPositions.push({
+                    cx: inst.cx + ox,
+                    cy: inst.cy + oy,
+                    pulse,
+                    origCx: inst.cx,
+                    origCy: inst.cy,
+                });
+            }
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+
+            let waveX = 0, waveY = 0;
+            if (!reduced) {
+                waveX = Math.sin(timeMs * waveSpeed + p.phase) * waveAmp;
+                waveY = Math.cos(timeMs * waveSpeed * 1.3 + p.phase) * waveAmp;
+            }
+
+            let tx = p.baseTargetX + waveX;
+            let ty = p.baseTargetY + waveY;
+
+            if (p.instance >= 0 && instPositions[p.instance]) {
+                const ip = instPositions[p.instance];
+                const rx = p.baseTargetX - ip.origCx;
+                const ry = p.baseTargetY - ip.origCy;
+                tx = ip.cx + rx * ip.pulse + waveX;
+                ty = ip.cy + ry * ip.pulse + waveY;
+            }
+
+            const dx = tx - p.x;
+            const dy = ty - p.y;
+
+            p.vx += dx * morphSpeed;
+            p.vy += dy * morphSpeed;
+            p.vx *= damping;
+            p.vy *= damping;
+
+            if (mouseX !== null && !reduced) {
+                const mdx = p.x - mouseX;
+                const mdy = p.y - mouseY;
+                const md2 = mdx * mdx + mdy * mdy;
+                const effectiveRadius = mouseR + velBoost * 20;
+                if (md2 < effectiveRadius * effectiveRadius && md2 > 0.01) {
+                    const md = Math.sqrt(md2);
+                    const force = (1 - md / effectiveRadius) * (mouseForce + velBoost);
+                    p.vx += (mdx / md) * force * dt;
+                    p.vy += (mdy / md) * force * dt;
+                }
+            }
+
+            for (const rip of ripples) {
+                const age = now - rip.startTime;
+                const progress = age / rip.life;
+                if (progress >= 1) continue;
+                const rippleRadius = progress * CONFIG.RIPPLE_RADIUS;
+                const rdx = p.x - rip.x;
+                const rdy = p.y - rip.y;
+                const rd2 = rdx * rdx + rdy * rdy;
+                const band = 60;
+                const dist = Math.sqrt(rd2);
+                const diff = Math.abs(dist - rippleRadius);
+                if (diff < band && dist > 1) {
+                    // نیروی بسیار ضعیف برای جلوگیری از پخش شدن شکل
+                    const strength = (1 - diff / band) * (1 - progress) * CONFIG.RIPPLE_FORCE;
+                    p.vx += (rdx / dist) * strength * dt;
+                    p.vy += (rdy / dist) * strength * dt;
+                }
+            }
+
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            p.size = p.baseSize + Math.min(speed * 0.35, 1.2);
+
+            let fillColor = p.color;
+            if (currentShapeName && currentShapeName !== 'scatter') {
+                const baseHue = p.h;
+                const blendedHue = (baseHue * 0.3 + tintHue * 0.7) % 360;
+                const sat = Math.min(95, p.s + tintSat * 0.3);
+                const light = 62 + Math.sin(p.phase + timeMs * 0.001) * 8;
+                fillColor = `hsl(${blendedHue}, ${sat}%, ${light}%)`;
+            }
+
+            ctx.globalAlpha = p.opacity;
+            ctx.fillStyle = fillColor;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, TAU);
+            ctx.fill();
+        }
+
+        mousePrevX = mouseX;
+        mousePrevY = mouseY;
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+    }
+
+    const sections = document.querySelectorAll('.content-section');
+    const hero = document.getElementById('hero');
+    const footer = document.querySelector('footer');
+    const allShapes = [hero, ...sections, footer].filter(Boolean);
+
+    let ticking = false;
+    let lastActiveName = '';
+
+    function checkScroll(force = false) {
+        const mid = window.innerHeight / 2;
+        let activeEl = null;
+        let minDist = Infinity;
+
+        for (const el of allShapes) {
+            const r = el.getBoundingClientRect();
+            const center = r.top + r.height / 2;
+            const d = Math.abs(center - mid);
+            if (d < minDist) { minDist = d; activeEl = el; }
+        }
+
+        let activeShape = 'scatter';
+        if (activeEl === hero) activeShape = 'circle';
+        else if (activeEl === footer) activeShape = 'wave';
+        else if (activeEl) activeShape = activeEl.dataset.shape || 'scatter';
+
+        if (force || activeShape !== lastActiveName) {
+            lastActiveName = activeShape;
+            updateTargetShape(activeShape);
+        }
+
+        const scrollY = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? (scrollY / docH) * 100 : 0;
+        document.getElementById('progressBar').style.width = pct + '%';
+
+        const btn = document.getElementById('backToTop');
+        if (scrollY > 400) btn.classList.add('show');
+        else btn.classList.remove('show');
+
+        updateDotNav(activeEl);
+    }
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            checkScroll();
+            ticking = false;
+        });
+    }
+
+    function updateDotNav(activeEl) {
+        if (!activeEl) return;
+        const id = activeEl.id;
+        document.querySelectorAll('.dot-nav a').forEach(a => {
+            if (a.getAttribute('href') === '#' + id) a.classList.add('active');
+            else a.classList.remove('active');
+        });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    function startTyping() {
+        const el = document.getElementById('typedHeader');
+        const caret = document.getElementById('typingCaret');
+        if (!el) return;
+        const fullText = 'بسم الله الرَّحمن الرَّحیم به دنیای هوش مصنوعی خوش آمدی';
+        if (CONFIG.REDUCED_MOTION) {
+            el.textContent = fullText;
+            caret.style.display = 'none';
+            return;
+        }
+        let i = 0;
+        const speed = 70;
+        function type() {
+            if (i <= fullText.length) {
+                el.textContent = fullText.slice(0, i);
+                i++;
+                setTimeout(type, speed);
+            } else {
+                caret.style.display = 'none';
+            }
+        }
+        type();
+    }
+
+    const fabWrap = document.getElementById('fabWrap');
+    const fabMain = document.getElementById('fabMain');
+
+    fabMain.addEventListener('click', () => {
+        const isOpen = fabWrap.classList.toggle('open');
+        fabMain.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!fabWrap.contains(e.target) && fabWrap.classList.contains('open')) {
+            fabWrap.classList.remove('open');
+            fabMain.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+        mouseX = null; mouseY = null;
+        mousePrevX = null; mousePrevY = null;
+    });
+
+    document.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+            mouseX = e.touches[0].clientX;
+            mouseY = e.touches[0].clientY;
+        }
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+        mouseX = null; mouseY = null;
+        mousePrevX = null; mousePrevY = null;
+    });
+
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        addRipple(e.clientX, e.clientY);
+    });
+
+    document.getElementById('backToTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: CONFIG.REDUCED_MOTION ? 'auto' : 'smooth' });
+    });
+
+    async function start() {
+        if (document.fonts && document.fonts.ready) {
+            try { await document.fonts.ready; } catch (_) {}
+        }
+
+        resize();
+        checkScroll(true);
+        requestAnimationFrame(animate);
+        startTyping();
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resize, 150);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                running = false;
+            } else if (!running) {
+                running = true;
+                lastTimestamp = 0;
+                requestAnimationFrame(animate);
+            }
+        });
+    }
+
+    start();
+})();
+</script>
+</body>
+</html>
